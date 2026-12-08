@@ -50,7 +50,8 @@ test('P1-E5 « Ce n’est pas moi » → choix manuel du niveau', async ({ page 
   await tid(page, 's02-continue').click();
   await tid(page, 's03-finish').click();
   await expect(tid(page, 'profile-level')).toContainText('Débutant');
-  await expect(tid(page, 'soft-start')).toBeVisible();
+  // jamais « commence par une seule prière » : l'objectif reste les 5
+  await expect(tid(page, 'soft-start')).toHaveCount(0);
   await tid(page, 'not-me').click();
   await tid(page, 'level-intermediate').click();
   await expect(tid(page, 'profile-level')).toContainText('Intermédiaire');

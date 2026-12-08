@@ -11,6 +11,7 @@ export * from './id/uuidv7';
 export * from './time/days';
 export * from './dhikr/tasbih';
 export * from './struggles/struggles';
+export * from './struggles/program';
 export * from './calendar/hijri';
 export * from './m14/segment';
 export * from './quran/quran';

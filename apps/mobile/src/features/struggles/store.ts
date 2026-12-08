@@ -17,7 +17,12 @@ import {
   tierFor,
   undoRelapse as coreUndo,
   validateStart,
+  toggleTask as coreToggleTask,
   type Checkin,
+  type LabelMode,
+  type Program,
+  type ProgramPlan,
+  type ProgramTask,
   type CheckinKind,
   type Relapse,
   type Struggle,
@@ -39,11 +44,12 @@ export interface M4State {
   struggles: Struggle[];
   relapses: Relapse[];
   checkins: Checkin[];
+  programs: Program[];
   lock: LockState;
 }
 
-const KEYS = ['struggles', 'relapses', 'checkins', 'lock'] as const;
-const EMPTY = { struggles: [] as Struggle[], relapses: [] as Relapse[], checkins: [] as Checkin[], lock: { pinHash: null, salt: null, failed: 0, lockedUntil: 0 } as LockState };
+const KEYS = ['struggles', 'relapses', 'checkins', 'programs', 'lock'] as const;
+const EMPTY = { struggles: [] as Struggle[], relapses: [] as Relapse[], checkins: [] as Checkin[], programs: [] as Program[], lock: { pinHash: null, salt: null, failed: 0, lockedUntil: 0 } as LockState };
 
 export const useM4 = create<M4State>(() => ({ hydrated: false, unlocked: false, ...EMPTY }));
 
@@ -161,10 +167,44 @@ export function deactivate(id: string, wipe: boolean): void {
       struggles: cur.struggles.filter((x) => x.id !== id),
       relapses: cur.relapses.filter((x) => x.struggle_id !== id),
       checkins: cur.checkins.filter((x) => x.struggle_id !== id),
+      programs: cur.programs.filter((x) => x.struggle_id !== id),
     }));
   } else {
     set((cur) => ({ struggles: cur.struggles.map((x) => (x.id === id ? { ...x, active: false } : x)) }));
   }
+}
+
+// --------------------------------------------------------------------------- programme « Rester clean »
+export function programOf(struggleId: string): Program | null {
+  return get().programs.find((p) => p.struggle_id === struggleId) ?? null;
+}
+
+export function startProgram(struggleId: string, plan: ProgramPlan, baselinePerWeek: number): Program {
+  const prev = programOf(struggleId);
+  const p: Program = {
+    struggle_id: struggleId,
+    plan,
+    baseline_per_week: Math.max(0, Math.min(50, Math.round(baselinePerWeek))),
+    started_at: dayKey(now()),
+    tasks_done: prev?.tasks_done ?? [],
+    wins: prev?.wins ?? 0,
+    label_mode: prev?.label_mode ?? 'discreet',
+  };
+  set((cur) => ({ programs: [...cur.programs.filter((x) => x.struggle_id !== struggleId), p] }));
+  return p;
+}
+
+function patchProgram(struggleId: string, f: (p: Program) => Program): void {
+  set((cur) => ({ programs: cur.programs.map((x) => (x.struggle_id === struggleId ? f(x) : x)) }));
+}
+
+export const toggleProgramTask = (struggleId: string, task: ProgramTask): void => patchProgram(struggleId, (p) => coreToggleTask(p, task));
+export const addWin = (struggleId: string): void => patchProgram(struggleId, (p) => ({ ...p, wins: p.wins + 1 }));
+export const setLabelMode = (struggleId: string, mode: LabelMode): void => patchProgram(struggleId, (p) => ({ ...p, label_mode: mode }));
+
+/** Jours locaux des écarts déclarés (non annulés) pour un défi. */
+export function occurrenceDays(struggleId: string): string[] {
+  return get().relapses.filter((r) => r.struggle_id === struggleId && !r.undone_at).map((r) => dayKey(new Date(r.occurred_at)));
 }
 
 export const hasActiveStruggle = (): boolean => get().struggles.some((s) => s.active);

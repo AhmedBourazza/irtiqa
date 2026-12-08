@@ -37,8 +37,8 @@
   "onboarding": {
     "progress": "Step {{current}} of {{total}}",
     "step1": {
-      "title": "Welcome to Irtiqa",
-      "subtitle": "Let's move forward together, at your own pace.",
+      "title": "Welcome 👋",
+      "subtitle": "Your coach for prayer and your challenges. Zero judgment, at your pace.",
       "language": "Your language",
       "birthYear": "Your year of birth",
       "birthYearPlaceholder": "e.g. 2008",
@@ -53,9 +53,9 @@
       "countryPlaceholder": "Country code (e.g. GB)"
     },
     "step2": {
-      "title": "Your starting point",
-      "subtitle": "Just answer honestly: there is no wrong answer.",
-      "q1": "How many times a day do you pray these days?",
+      "title": "Quick check-in",
+      "subtitle": "Be honest: nobody else sees your answers.",
+      "q1": "How many times a day do you actually pray right now?",
       "q1_0": "0",
       "q1_1-2": "1–2",
       "q1_3-4": "3–4",
@@ -73,9 +73,9 @@
       "incomplete": "Answer the 5 questions to continue."
     },
     "step3": {
-      "title": "Your challenges and permissions",
-      "struggleQuestion": "Do you struggle with masturbation?",
-      "struggleNote": "Your answer stays only on this phone. You can turn \"My challenges\" on or off at any time.",
+      "title": "Your challenges and settings",
+      "struggleQuestion": "Is masturbation or porn a struggle for you?",
+      "struggleNote": "Your answer stays on your phone. If it’s yes, we’ll offer you a concrete program to get out of it.",
       "permissionsTitle": "Permissions",
       "locationButton": "Allow approximate location",
       "locationHint": "To calculate prayer times. An approximate position is enough.",
@@ -93,7 +93,7 @@
       "consentAi": "Personalise my messages with AI (no personal data is sent)",
       "consentAnalytics": "Share anonymous usage statistics to improve the app",
       "minorNotice": "Given your age and country, the app works in local mode: no account, no AI, no statistics. Everything stays on your phone.",
-      "finish": "See my profile"
+      "finish": "See my plan"
     },
     "city": {
       "title": "Your city",
@@ -114,9 +114,6 @@
     "noTwoMissed": "Never two missed prayers in a row",
     "shafWitr": "Shaf' and Witr after Isha",
     "istighfar": "{{count}} istighfar a day",
-    "softStart": "Gentle start",
-    "softStartHint": "Start with a single prayer (Maghrib), then two, then all five.",
-    "softStartChosen": "Gentle start chosen: we begin with Maghrib.",
     "notMe": "That's not me",
     "chooseLevel": "Choose your level",
     "accept": "Let's go"
@@ -409,7 +406,7 @@
     "days": "{{n}} day(s)",
     "record": "Record: {{n}} day(s)",
     "nextTier": "Next milestone: {{n}} days",
-    "relapse": "I relapsed",
+    "relapse": "I slipped",
     "undo": "Undo (10 min)",
     "istighfar": "Open the istighfar counter",
     "needHelp": "I need help",
@@ -507,12 +504,12 @@
     "gentleBody": "Good to see you. Come back whenever you like."
   },
   "ui": {
-    "greeting": "Salam!",
+    "greeting": "Salam 👋",
     "moment": {
-      "morning": "Good morning",
-      "afternoon": "Good afternoon",
+      "morning": "Up already?",
+      "afternoon": "Keep going this afternoon",
       "evening": "Good evening",
-      "night": "Peaceful night"
+      "night": "Still up?"
     },
     "nextPrayer": "Next prayer",
     "atTime": "at {{time}}",
@@ -540,7 +537,7 @@
     "verseRef": "Surah {{sura}} · verse {{aya}}",
     "readIt": "Read in the Quran",
     "reflection": "Reflection",
-    "shortcuts": "Shortcuts",
+    "shortcuts": "Your tools",
     "qibla": "Qibla",
     "calendar": "Calendar",
     "dhikr": "Dhikr",
@@ -561,8 +558,8 @@
     "pagesWeek": "pages this week",
     "emptyAssistantTitle": "Ask your first question",
     "emptyAssistantBody": "Sourced answers with the views of the schools. For a personal ruling, a scholar remains the reference.",
-    "emptyStrugglesTitle": "No challenge yet",
-    "emptyStrugglesBody": "A private space to move forward at your pace, without judgement. Nothing leaves this phone.",
+    "emptyStrugglesTitle": "A space just for you",
+    "emptyStrugglesBody": "Porn, phone, anger, bad company… Pick your challenge: we help you with a concrete plan. Nothing leaves this phone.",
     "photoCredit": "Photographs: Unsplash (Unsplash License)",
     "levelLabel": "Level",
     "now": "Now",
@@ -584,14 +581,14 @@
   },
   "coach": {
     "eyebrow": "Quick reminder",
-    "basicsTitle": "Prayer is the foundation.",
-    "basics": "It’s the obligatory minimum. At first, push yourself a little… after a few days, you’ll feel it. The goal: make it a habit.",
-    "startOneTitle": "Just one, right now.",
-    "startOne": "No need to do it all at once. Start with this one. Tomorrow, one more.",
+    "basicsTitle": "The 5 prayers are the base.",
+    "basics": "It’s the required minimum. At first, push yourself a bit… after a few days, you’ll feel it. The goal: make it a habit.",
+    "startOneTitle": "This one, right now.",
+    "startOne": "The current prayer is open: go now, then keep going with the next one. Today’s goal: all 5.",
     "restartTitle": "New day, fresh start.",
     "restart": "Yesterday was tough? It’s okay. Today we start again with the next prayer.",
     "firstTodayTitle": "You’re on!",
-    "firstToday": "First prayer of the day done. Keep the momentum, one at a time.",
+    "firstToday": "First prayer of the day done. Keep the rhythm all the way to the 5th.",
     "habitTitle": "{{n}} days in a row!",
     "habit": "The habit is building up. Keep it going.",
     "allDoneTitle": "All 5 done!",
@@ -610,5 +607,145 @@
     "Singapore": "Singapore",
     "Tehran": "Tehran",
     "Turkey": "Turkey (Diyanet)"
+  },
+  "missions": {
+    "title": "Your missions today",
+    "progress": "{{done}}/{{total}} done",
+    "allDone": "Day complete 🔥",
+    "prayers": "Pray my 5 prayers",
+    "prayersSub": "{{done}}/5 done",
+    "dhikr": "{{n}} istighfar",
+    "dhikrSub": "{{count}}/{{n}}",
+    "quran": "Read {{n}} page(s) of Quran",
+    "quranSub": "{{done}}/{{n}} read",
+    "cleanDiscreet": "Stay clean today",
+    "cleanDirect": "No masturbation today",
+    "locked": "My personal challenge",
+    "challenge": "Keep my personal challenge",
+    "streak": "🔥 {{n}} day(s) in a row",
+    "left": "{{n}} max left this week",
+    "addChallenge": "Add a personal challenge",
+    "addChallengeSub": "Private, 100% on your phone",
+    "a11yDone": "Done",
+    "a11yTodo": "To do"
+  },
+  "program": {
+    "title": "Stay Clean program",
+    "intro": "Zero judgment here. Lots of young people go through the same thing, and it can be worked on. We go step by step.",
+    "howOften": "Right now, about how many times a week?",
+    "planStepdown": "Cut down step by step",
+    "planStepdownHint": "A weekly maximum that goes down to zero. E.g. 2 → 1 → 0.",
+    "planStop": "Stop right away",
+    "planStopHint": "Zero from today, with a day counter.",
+    "start": "Start my program",
+    "path": "Your path: {{list}}",
+    "step": "Level {{i}}/{{n}}",
+    "capWeek": "This week: {{n}} max",
+    "capZero": "Goal: zero",
+    "used": "{{used}}/{{cap}} this week",
+    "advanceHint": "2 weeks within the limit → next level.",
+    "offTrack": "Week over the limit: it’s okay, you stay at the same level. Look at what triggered the urge and add an “if… then…” plan.",
+    "onTrack": "You’re within your limit. Keep it up.",
+    "log": "It happened",
+    "sos": "Urge SOS",
+    "sosHint": "Urge rising? Tap here.",
+    "block": "Block 18+ sites",
+    "blockHint": "iPhone, Android, Insta, TikTok guide",
+    "tasks": "Your tasks",
+    "tasksDone": "{{done}}/{{total}}",
+    "stepEnvironment": "Step 1 · Clean up your environment",
+    "stepTriggers": "Step 2 · Know your triggers",
+    "stepReplace": "Step 3 · Replace",
+    "labelMode": "On the home screen",
+    "discreet": "Discreet",
+    "direct": "Direct",
+    "labelHint": "Discreet shows “Stay clean”. With a passcode, home only shows “My personal challenge”.",
+    "wins": "{{n}} urge(s) beaten",
+    "science": "Based on studied approaches: behavioral therapies (CBT, ACT), relapse prevention, “if… then…” plans. This is not medical care: if you feel overwhelmed, talk to a professional.",
+    "changePlan": "Change plan",
+    "task": {
+      "unfollow": {
+        "title": "Unfollow 18+ accounts",
+        "body": "Insta, TikTok, X, Snap: drop every account posting sexy or suggestive content, even the “not that bad” ones. They’re what start the urge."
+      },
+      "feed": {
+        "title": "Clean up your feed",
+        "body": "Insta: sensitive content on “Less”. TikTok: Restricted Mode. Tap “Not interested” as soon as something borderline shows up."
+      },
+      "block": {
+        "title": "Block 18+ sites",
+        "body": "Follow the iPhone or Android guide. 5 minutes, and it changes everything."
+      },
+      "code": {
+        "title": "Give the passcode to someone",
+        "body": "Ask someone you trust (brother, sister, friend) to set the Screen Time or parental control passcode. You don’t know it."
+      },
+      "night": {
+        "title": "Your phone sleeps outside your room",
+        "body": "Alone, in bed, late at night: that’s moment #1. Charge your phone in another room, or at least away from the bed."
+      },
+      "triggers": {
+        "title": "Spot your 3 triggers",
+        "body": "Boredom? Loneliness? Late at night? Stress, tiredness, scrolling? Write down the 3 that come back most."
+      },
+      "ifthen": {
+        "title": "Write your “If… then…” plan",
+        "body": "E.g. “If I’m in bed with my phone, then I put it in the living room and do 20 push-ups.” A precise plan works better than willpower alone."
+      },
+      "sos": {
+        "title": "Try the SOS button",
+        "body": "Next urge, open SOS and hold on for 10 minutes. You’ll see: it goes down."
+      },
+      "sport": {
+        "title": "Move 3 times a week",
+        "body": "Football, gym, running, cycling… It releases stress and energy."
+      },
+      "friend": {
+        "title": "Pick your ally",
+        "body": "Someone you can text “it’s getting hard” without explaining yourself. Alone, it’s harder."
+      },
+      "fast": {
+        "title": "Fast on Monday or Thursday",
+        "body": "The Prophet ﷺ advised fasting to young people who cannot marry yet: “it is a protection for him” (al-Bukhari 5066, Muslim 1400)."
+      },
+      "prayer": {
+        "title": "Your 5 prayers on time",
+        "body": "“Prayer restrains from indecency and wrongdoing” (Quran 29:45). They split your day into protected moments."
+      }
+    }
+  },
+  "sos": {
+    "title": "Urge rising?",
+    "lead": "An urge is a wave: it rises, peaks, then goes down. You don’t have to obey it. Hold on for 10 minutes.",
+    "start": "Start the 10 minutes",
+    "left": "{{t}} left",
+    "s1": "Get up and change rooms",
+    "s2": "Put your phone in another room",
+    "s3": "Cold water on your face, or make wudu",
+    "s4": "20 push-ups or squats, now",
+    "s5": "Text your ally",
+    "s6": "Say: “A‘udhu billahi mina ash-shaytani ar-rajim”",
+    "done": "I held on 💪",
+    "doneMsg": "Well done. You just surfed the wave. Every time you hold on, the next one is easier."
+  },
+  "block": {
+    "title": "Block 18+ sites",
+    "lead": "No filter is perfect, but every obstacle counts: the goal is for access to take longer than the urge lasts.",
+    "ios": "iPhone",
+    "ios1": "Settings → Screen Time → Content & Privacy Restrictions: turn it on.",
+    "ios2": "Content Restrictions → Web Content → “Limit Adult Websites”.",
+    "ios3": "Add any site that still gets through to “Never Allow”.",
+    "ios4": "Screen Time → “Use Screen Time Passcode”: ask someone you trust to type the code for you.",
+    "android": "Android",
+    "android1": "Settings → Network & internet → Private DNS (the name may vary by brand).",
+    "android2": "Choose “Private DNS provider hostname” and type:",
+    "android3": "Save. Adult sites are filtered on Wi-Fi and on 4G/5G.",
+    "android4": "To lock it: turn on your phone’s parental controls, with a passcode kept by someone you trust.",
+    "social": "Social",
+    "social1": "Instagram: Settings → Suggested content → Sensitive content → “Less”.",
+    "social2": "TikTok: Settings and privacy → Content preferences → Restricted Mode.",
+    "social3": "Google: turn on SafeSearch at google.com/safesearch → “Filter”.",
+    "honest": "Menus change between versions. If a name doesn’t match, type the keyword in the Settings search bar.",
+    "done": "Done"
   }
 }

@@ -37,8 +37,8 @@
   "onboarding": {
     "progress": "Étape {{current}} sur {{total}}",
     "step1": {
-      "title": "Bienvenue sur Irtiqa",
-      "subtitle": "Avançons ensemble, à ton rythme.",
+      "title": "Bienvenue 👋",
+      "subtitle": "Ton coach pour la prière et tes défis. Zéro jugement, à ton rythme.",
       "language": "Ta langue",
       "birthYear": "Ton année de naissance",
       "birthYearPlaceholder": "Ex. 2008",
@@ -53,9 +53,9 @@
       "countryPlaceholder": "Code pays (ex. FR)"
     },
     "step2": {
-      "title": "Ton point de départ",
-      "subtitle": "Réponds simplement : il n'y a pas de mauvaise réponse.",
-      "q1": "Tu pries combien de fois par jour en ce moment ?",
+      "title": "On fait le point",
+      "subtitle": "Réponds cash : personne d’autre ne voit tes réponses.",
+      "q1": "Tu pries combien de fois par jour, là, en vrai ?",
       "q1_0": "0",
       "q1_1-2": "1–2",
       "q1_3-4": "3–4",
@@ -73,9 +73,9 @@
       "incomplete": "Réponds aux 5 questions pour continuer."
     },
     "step3": {
-      "title": "Tes défis et autorisations",
-      "struggleQuestion": "Est-ce que tu luttes avec la masturbation ?",
-      "struggleNote": "Ta réponse reste uniquement sur ce téléphone. Tu pourras activer ou désactiver « Mes défis » à tout moment.",
+      "title": "Tes défis et tes réglages",
+      "struggleQuestion": "La masturbation ou le porno, c’est un combat pour toi ?",
+      "struggleNote": "Ta réponse reste sur ton téléphone. Si c’est oui, on te propose un programme concret pour t’en sortir.",
       "permissionsTitle": "Autorisations",
       "locationButton": "Autoriser la localisation approximative",
       "locationHint": "Pour calculer les horaires de prière. Une position approximative suffit.",
@@ -93,7 +93,7 @@
       "consentAi": "Personnaliser mes messages avec l'IA (aucune donnée personnelle n'est envoyée)",
       "consentAnalytics": "Partager des statistiques d'usage anonymes pour améliorer l'app",
       "minorNotice": "Vu ton âge et ton pays, l'app fonctionne en mode local : pas de compte, pas d'IA, pas de statistiques. Tout reste sur ton téléphone.",
-      "finish": "Découvrir mon profil"
+      "finish": "Voir mon plan"
     },
     "city": {
       "title": "Ta ville",
@@ -114,9 +114,6 @@
     "noTwoMissed": "Pas deux prières manquées d'affilée",
     "shafWitr": "Shaf' et Witr après Isha",
     "istighfar": "{{count}} istighfar par jour",
-    "softStart": "Démarrage en douceur",
-    "softStartHint": "Commence par une seule prière (Maghrib), puis deux, puis les cinq.",
-    "softStartChosen": "Démarrage en douceur choisi : on commence par Maghrib.",
     "notMe": "Ce n'est pas moi",
     "chooseLevel": "Choisis ton niveau",
     "accept": "C'est parti"
@@ -409,7 +406,7 @@
     "days": "{{n}} jour(s)",
     "record": "Record : {{n}} jour(s)",
     "nextTier": "Prochain palier : {{n}} jours",
-    "relapse": "J'ai rechuté",
+    "relapse": "J'ai craqué",
     "undo": "Annuler (10 min)",
     "istighfar": "Ouvrir le compteur d'istighfar",
     "needHelp": "J'ai besoin d'aide",
@@ -507,12 +504,12 @@
     "gentleBody": "Content de te revoir. Reviens quand tu veux."
   },
   "ui": {
-    "greeting": "Salam !",
+    "greeting": "Salam 👋",
     "moment": {
-      "morning": "Belle matinée",
-      "afternoon": "Bel après-midi",
+      "morning": "Bien réveillé ?",
+      "afternoon": "Courage pour l’aprèm",
       "evening": "Bonne soirée",
-      "night": "Nuit paisible"
+      "night": "Encore debout ?"
     },
     "nextPrayer": "Prochaine prière",
     "atTime": "à {{time}}",
@@ -540,7 +537,7 @@
     "verseRef": "Sourate {{sura}} · verset {{aya}}",
     "readIt": "Lire dans le Coran",
     "reflection": "Réflexion",
-    "shortcuts": "Raccourcis",
+    "shortcuts": "Tes outils",
     "qibla": "Qibla",
     "calendar": "Calendrier",
     "dhikr": "Dhikr",
@@ -561,8 +558,8 @@
     "pagesWeek": "pages cette semaine",
     "emptyAssistantTitle": "Pose ta première question",
     "emptyAssistantBody": "Réponses sourcées, avec les avis des écoles. Pour une décision personnelle, un savant reste la référence.",
-    "emptyStrugglesTitle": "Aucun défi pour l’instant",
-    "emptyStrugglesBody": "Un espace privé pour avancer à ton rythme, sans jugement. Rien ne quitte ce téléphone.",
+    "emptyStrugglesTitle": "Un espace rien qu’à toi",
+    "emptyStrugglesBody": "Porno, téléphone, colère, mauvaises fréquentations… Choisis ton défi : on t’aide avec un plan concret. Rien ne quitte ce téléphone.",
     "photoCredit": "Photographies : Unsplash (licence Unsplash)",
     "levelLabel": "Niveau",
     "now": "Maintenant",
@@ -584,14 +581,14 @@
   },
   "coach": {
     "eyebrow": "Petit rappel",
-    "basicsTitle": "La base, c’est la prière.",
+    "basicsTitle": "Les 5 prières, c’est la base.",
     "basics": "C’est le minimum obligatoire. Au début, force-toi un peu… après quelques jours, tu vas le sentir. Le but : en faire une habitude.",
-    "startOneTitle": "Une seule, maintenant.",
-    "startOne": "Pas besoin de tout faire d’un coup. Commence par celle-ci. Demain, une de plus.",
+    "startOneTitle": "Celle-ci, maintenant.",
+    "startOne": "La prière en cours est ouverte : vas-y maintenant, puis enchaîne la suivante. Objectif du jour : les 5.",
     "restartTitle": "Nouvelle journée, nouveau départ.",
     "restart": "Hier c’était compliqué ? Pas grave. Aujourd’hui, on recommence avec la prochaine prière.",
     "firstTodayTitle": "C’est parti !",
-    "firstToday": "Première prière du jour faite. Continue sur ta lancée, une à la fois.",
+    "firstToday": "Première prière du jour faite. Garde le rythme jusqu’à la 5e.",
     "habitTitle": "{{n}} jours d’affilée !",
     "habit": "L’habitude est en train de se construire. Continue comme ça.",
     "allDoneTitle": "Les 5, c’est fait !",
@@ -610,5 +607,145 @@
     "Singapore": "Singapour",
     "Tehran": "Téhéran",
     "Turkey": "Turquie (Diyanet)"
+  },
+  "missions": {
+    "title": "Tes missions du jour",
+    "progress": "{{done}}/{{total}} validées",
+    "allDone": "Journée validée 🔥",
+    "prayers": "Faire mes 5 prières",
+    "prayersSub": "{{done}}/5 faites",
+    "dhikr": "{{n}} istighfar",
+    "dhikrSub": "{{count}}/{{n}}",
+    "quran": "Lire {{n}} page(s) de Coran",
+    "quranSub": "{{done}}/{{n}} lue(s)",
+    "cleanDiscreet": "Rester clean aujourd’hui",
+    "cleanDirect": "Pas de masturbation aujourd’hui",
+    "locked": "Mon défi perso",
+    "challenge": "Tenir mon défi perso",
+    "streak": "🔥 {{n}} jour(s) d’affilée",
+    "left": "Reste {{n}} max cette semaine",
+    "addChallenge": "Ajoute un défi perso",
+    "addChallengeSub": "Privé, 100 % sur ton téléphone",
+    "a11yDone": "Fait",
+    "a11yTodo": "À faire"
+  },
+  "program": {
+    "title": "Programme Rester clean",
+    "intro": "Ici, zéro jugement. Beaucoup de jeunes vivent la même chose, et ça se travaille. On avance étape par étape.",
+    "howOften": "En ce moment, c’est combien de fois par semaine (à peu près) ?",
+    "planStepdown": "Réduire petit à petit",
+    "planStepdownHint": "Un maximum par semaine qui baisse jusqu’à zéro. Ex. : 2 → 1 → 0.",
+    "planStop": "Arrêter direct",
+    "planStopHint": "Objectif zéro dès aujourd’hui, avec un compteur de jours.",
+    "start": "Lancer mon programme",
+    "path": "Ton parcours : {{list}}",
+    "step": "Palier {{i}}/{{n}}",
+    "capWeek": "Cette semaine : {{n}} max",
+    "capZero": "Objectif : zéro",
+    "used": "{{used}}/{{cap}} cette semaine",
+    "advanceHint": "2 semaines dans la limite → palier suivant.",
+    "offTrack": "Semaine au-dessus de la limite : pas grave, tu restes au même palier. Regarde ce qui a déclenché l’envie et ajoute un plan « si… alors… ».",
+    "onTrack": "Tu es dans ta limite. Continue comme ça.",
+    "log": "C’est arrivé",
+    "sos": "SOS envie",
+    "sosHint": "L’envie monte ? Appuie ici.",
+    "block": "Bloquer les sites 18+",
+    "blockHint": "Guide iPhone, Android, Insta, TikTok",
+    "tasks": "Tes tâches",
+    "tasksDone": "{{done}}/{{total}}",
+    "stepEnvironment": "Étape 1 · Nettoie ton environnement",
+    "stepTriggers": "Étape 2 · Connais tes déclencheurs",
+    "stepReplace": "Étape 3 · Remplace",
+    "labelMode": "Sur l’accueil",
+    "discreet": "Discret",
+    "direct": "Direct",
+    "labelHint": "Discret affiche « Rester clean ». Avec un code, l’accueil affiche seulement « Mon défi perso ».",
+    "wins": "{{n}} envie(s) surmontée(s)",
+    "science": "Basé sur des approches étudiées : thérapies comportementales (TCC, ACT), prévention de la rechute, plans « si… alors… ». Ce n’est pas un suivi médical : si tu te sens dépassé, parles-en à un pro.",
+    "changePlan": "Changer de plan",
+    "task": {
+      "unfollow": {
+        "title": "Désabonne-toi des comptes 18+",
+        "body": "Insta, TikTok, X, Snap : vire tous les comptes qui postent du contenu sexy ou suggestif, même ceux « pas si graves ». Ce sont eux qui lancent l’envie."
+      },
+      "feed": {
+        "title": "Nettoie ton fil",
+        "body": "Insta : contenu sensible sur « Moins ». TikTok : mode restreint. Appuie sur « Pas intéressé » dès qu’un truc limite passe."
+      },
+      "block": {
+        "title": "Bloque les sites 18+",
+        "body": "Suis le guide iPhone ou Android. 5 minutes, et ça change tout."
+      },
+      "code": {
+        "title": "Donne le code à quelqu’un",
+        "body": "Demande à un proche de confiance (frère, sœur, pote) de choisir le code Temps d’écran ou du contrôle parental. Toi, tu ne le connais pas."
+      },
+      "night": {
+        "title": "Le tel dort hors de ta chambre",
+        "body": "Seul, au lit, tard le soir : c’est le moment n°1. Charge ton téléphone dans une autre pièce, ou au moins loin du lit."
+      },
+      "triggers": {
+        "title": "Repère tes 3 déclencheurs",
+        "body": "Ennui ? Solitude ? Tard le soir ? Stress, fatigue, scroll ? Note les 3 qui reviennent le plus."
+      },
+      "ifthen": {
+        "title": "Écris ton plan « Si… alors… »",
+        "body": "Ex. : « Si je suis au lit avec mon tel, alors je le pose au salon et je fais 20 pompes. » Un plan précis marche mieux que la volonté seule."
+      },
+      "sos": {
+        "title": "Teste le bouton SOS",
+        "body": "À la prochaine envie, ouvre SOS et tiens 10 minutes. Tu vas voir : elle redescend."
+      },
+      "sport": {
+        "title": "Bouge 3 fois par semaine",
+        "body": "Foot, salle, course, vélo… Ça évacue le stress et l’énergie."
+      },
+      "friend": {
+        "title": "Choisis ton allié",
+        "body": "Une personne à qui tu peux écrire « ça chauffe » sans te justifier. Seul, c’est plus dur."
+      },
+      "fast": {
+        "title": "Jeûne le lundi ou le jeudi",
+        "body": "Le Prophète ﷺ a conseillé le jeûne aux jeunes qui ne peuvent pas encore se marier : « c’est pour lui une protection » (al-Bukhari 5066, Muslim 1400)."
+      },
+      "prayer": {
+        "title": "Tes 5 prières à l’heure",
+        "body": "« La prière préserve de la turpitude et du blâmable » (Coran 29:45). Elles découpent ta journée en moments protégés."
+      }
+    }
+  },
+  "sos": {
+    "title": "L’envie monte ?",
+    "lead": "Une envie, c’est une vague : elle monte, atteint un pic, puis redescend. Tu n’es pas obligé de lui obéir. Tiens 10 minutes.",
+    "start": "Lancer les 10 minutes",
+    "left": "Encore {{t}}",
+    "s1": "Lève-toi et change de pièce",
+    "s2": "Pose ton téléphone dans une autre pièce",
+    "s3": "Eau froide sur le visage, ou fais tes ablutions",
+    "s4": "20 pompes ou squats, maintenant",
+    "s5": "Écris à ton allié",
+    "s6": "Dis : « A‘oudhou billahi mina ash-shaytani ar-rajim »",
+    "done": "J’ai tenu 💪",
+    "doneMsg": "Bien joué. Tu viens de surfer la vague. Chaque fois que tu tiens, la suivante est plus facile."
+  },
+  "block": {
+    "title": "Bloquer les sites 18+",
+    "lead": "Aucun filtre n’est parfait, mais chaque obstacle compte : le but, c’est que l’accès prenne plus de temps que l’envie ne dure.",
+    "ios": "iPhone",
+    "ios1": "Réglages → Temps d’écran → Contenu et confidentialité : active-le.",
+    "ios2": "Restrictions de contenu → Contenu web → « Limiter les sites pour adultes ».",
+    "ios3": "Ajoute les sites qui passent quand même dans « Ne jamais autoriser ».",
+    "ios4": "Temps d’écran → « Utiliser un code » : demande à une personne de confiance de taper le code à ta place.",
+    "android": "Android",
+    "android1": "Paramètres → Réseau et Internet → DNS privé (le nom peut varier selon la marque).",
+    "android2": "Choisis « Nom d’hôte du fournisseur DNS privé » et tape :",
+    "android3": "Enregistre. Les sites adultes sont filtrés en Wi-Fi comme en 4G/5G.",
+    "android4": "Pour verrouiller : active le contrôle parental de ton téléphone, avec un code gardé par une personne de confiance.",
+    "social": "Réseaux",
+    "social1": "Instagram : Paramètres → Contenu suggéré → Contenu sensible → « Moins ».",
+    "social2": "TikTok : Paramètres et confidentialité → Préférences de contenu → Mode restreint.",
+    "social3": "Google : active SafeSearch sur google.com/safesearch → « Filtrer ».",
+    "honest": "Les menus changent selon les versions. Si un nom ne correspond pas, tape le mot-clé dans la recherche des Paramètres.",
+    "done": "C’est fait"
   }
 }

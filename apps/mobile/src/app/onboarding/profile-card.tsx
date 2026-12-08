@@ -19,7 +19,6 @@ export default function ProfileCard() {
   const assigned = useMemo(() => scoreQuestionnaire(answers), [answers]);
   const [level, setLevel] = useState<Level>(assigned.level);
   const [choosing, setChoosing] = useState(false);
-  const [softStart, setSoftStart] = useState(assigned.softStartProposed && assigned.level === 'beginner');
   const objectives = objectivesFor(level, answers);
 
   const accept = () => {
@@ -30,7 +29,7 @@ export default function ProfileCard() {
       answers,
       level,
       objectives,
-      softStart: softStart && level === 'beginner',
+      softStart: false, // jamais « une seule prière » : l'objectif reste les 5
       consents: minor ? { sync_religious: false, ai_personalization: false, analytics: false } : d.consents,
     });
     if (d.city) {
@@ -69,12 +68,6 @@ export default function ProfileCard() {
           {objectives.shafWitr ? item(t('profileCard.shafWitr')) : null}
         </View>
       </Appear>
-      {level === 'beginner' ? (
-        <View style={{ backgroundColor: th.c.surface, borderRadius: radius.l, padding: space.l, borderWidth: StyleSheet.hairlineWidth, borderColor: th.c.hairline }}>
-          <Toggle testID="soft-start" icon="leaf" label={t('profileCard.softStart')} value={softStart} onChange={setSoftStart} hint={t('profileCard.softStartHint')} />
-          {softStart ? <Notice tone="success">{t('profileCard.softStartChosen')}</Notice> : null}
-        </View>
-      ) : null}
       {choosing ? (
         <Section eyebrow={t('profileCard.chooseLevel')}>
           <Row wrap>

@@ -41,6 +41,7 @@ export { Icon, type IconName } from './icons';
 export { PHOTOS, photoForPrayer, type PhotoKey } from './media';
 export * from './tokens';
 export * from './direction';
+export { LogoMark, Wordmark } from './Logo';
 
 /* ───────────────────────────── Texte ───────────────────────────── */
 
@@ -250,7 +251,7 @@ export function Row({ children, style, wrap, gap = space.s, testID }: { children
 /** Retour tactile commun : légère réduction d'échelle à l'appui. */
 export function PressScale({ children, onPress, onLongPress, testID, label, hint, role = 'button', style, disabled, selected, outerStyle }: {
   children: React.ReactNode; onPress?: () => void; onLongPress?: () => void; testID?: string; label?: string; hint?: string;
-  role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle>; disabled?: boolean; selected?: boolean; outerStyle?: StyleProp<ViewStyle>;
+  role?: 'button' | 'radio' | 'link' | 'checkbox'; style?: StyleProp<ViewStyle>; disabled?: boolean; selected?: boolean; outerStyle?: StyleProp<ViewStyle>;
 }) {
   const s = useRef(new Animated.Value(1)).current;
   const to = (v: number) => Animated.spring(s, { toValue: v, useNativeDriver: nativeDriver, speed: 40, bounciness: 4 }).start();
@@ -264,7 +265,10 @@ export function PressScale({ children, onPress, onLongPress, testID, label, hint
       accessibilityRole={role}
       accessibilityLabel={label}
       accessibilityHint={hint}
-      accessibilityState={{ disabled: !!disabled, selected: role === 'radio' ? !!selected : undefined, checked: role === 'radio' ? !!selected : undefined }}
+      accessibilityState={{ disabled: !!disabled, selected: role === 'radio' ? !!selected : undefined, checked: role === 'radio' || role === 'checkbox' ? !!selected : undefined }}
+      aria-disabled={!!disabled}
+      aria-checked={role === 'radio' || role === 'checkbox' ? !!selected : undefined}
+      aria-selected={role === 'radio' ? !!selected : undefined}
       style={outerStyle}
     >
       <Animated.View style={[style, { transform: [{ scale: s }] }]}>{children}</Animated.View>

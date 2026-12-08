@@ -1,7 +1,7 @@
 /** S33 — à propos et licences (attributions obligatoires : GeoNames CC BY, Tanzil, polices OFL, adhan MIT, photos Unsplash). */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Card, Hero, Icon, Row, Screen, Section, T, TopBar, space } from '../ui';
+import { Card, Hero, Icon, Row, Screen, Section, T, TopBar, Wordmark, space } from '../ui';
 import { APP_VERSION } from '../lib/config';
 import { useTheme } from '../lib/theme';
 
@@ -10,7 +10,7 @@ export default function About() {
   const th = useTheme();
   const header = (
     <Hero photo="interior" height={200} top={<TopBar onPhoto />} label={t('about.title')}>
-      <T v="display" onPhoto>Irtiqa</T>
+      <Wordmark size={48} onPhoto />
       <T onPhoto v="small" testID="about-version">{t('about.version', { version: APP_VERSION })}</T>
     </Hero>
   );

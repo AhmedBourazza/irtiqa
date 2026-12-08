@@ -2,16 +2,17 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Hero, Row, Screen, T, radius, space, type PhotoKey } from '../../ui';
+import { Hero, Row, Screen, T, Wordmark, radius, space, type PhotoKey } from '../../ui';
 import { useTheme } from '../../lib/theme';
 
-export function OnboardingShell({ testID, step, photo, title, subtitle, children, footer, height = 230 }: {
+export function OnboardingShell({ testID, step, photo, title, subtitle, children, footer, height = 230, logo }: {
+  logo?: boolean;
   testID: string; step?: 1 | 2 | 3; photo: PhotoKey; title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode; height?: number;
 }) {
   const { t } = useTranslation();
   const th = useTheme();
   const header = (
-    <Hero photo={photo} height={height}>
+    <Hero photo={photo} height={height} top={logo ? <Wordmark size={40} onPhoto /> : undefined}>
       {step ? (
         <View style={{ gap: space.s }}>
           <Row gap={6}>

@@ -6,21 +6,21 @@
  * (verset Tanzil, mot du jour, hadith marqué « à valider ») ; raccourcis ; aide.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import {
-  HIJRI_MONTHS, PRAYERS, STABILIZE_SUCCESS, STABILIZE_WINDOW, addDays, coachMessage, displayedStatus, nextPrayer, pagesReadOn, prayerStreak, toHijri, type Proposal,
+  HIJRI_MONTHS, PRAYERS, addDays, coachMessage, displayedStatus, nextPrayer, pagesReadOn, prayerStreak, toHijri, type Proposal,
 } from '@irtiqa/core';
 import { hadithForDay } from '@irtiqa/content';
 import {
-  Appear, Badge, Card, Hero, Icon, IconButton, PhotoBand, Progress, PressScale, Row, Screen, Section, T, Tile, radius, space, type IconName,
+  Appear, Badge, Card, Hero, Icon, IconButton, PhotoBand, Progress, PressScale, Row, Screen, Section, T, radius, space, type IconName,
 } from '../../ui';
 import { currentTasbih, evaluations, runProposalEngine, useApp } from '../../state/store';
 import { useNow, usePrayerDays } from '../../features/prayers/hooks';
 import { ProposalCard } from '../../features/prayers/ProposalCard';
-import { successByType } from '../../features/goals/success';
 import { useCityName } from '../../features/city/useCityName';
+import { homeMissions, useM4Version } from '../../features/struggles/selectors';
 import { wordOfDay } from '../../lib/aiPack';
 import { formatDate, formatTime } from '../../lib/time';
 import { dayIndex } from '../../lib/day';
@@ -82,14 +82,6 @@ export default function Home() {
   }, [days, t0]);
   const toNext = next ? (t0.getTime() - prevStart.getTime()) / Math.max(1, next.start.getTime() - prevStart.getTime()) : 0;
 
-  // objectif en cours : jours réussis sur la fenêtre de stabilisation (12 sur 14)
-  const goalDays = useMemo(() => {
-    if (!active) return 0;
-    const m = successByType()[active.type];
-    let n = 0;
-    for (let i = 0; i < STABILIZE_WINDOW; i++) if (m?.get(addDays(today, -i))) n++;
-    return n;
-  }, [active, today, row, tasbih, reading]);
 
   // coach : habitude de la prière (prières d'hier seulement si l'app était déjà utilisée hier)
   const yesterday = addDays(today, -1);
@@ -101,15 +93,33 @@ export default function Home() {
     ? coachMessage({ level: practice.level, q1: practice.questionnaire?.q1 ?? null, doneToday: done, totalToday: todayWindows.length, doneYesterday, streak, openNow })
     : null;
 
-  const priorityKey = mode === 'pause' || mode === 'travel' || mode === 'exams' ? mode : active?.type ?? 'prayer';
-  const priorityText = t(`ui.priority.${priorityKey}`, { n: active?.target ?? 0 });
+  useM4Version();
+  const challenges = homeMissions();
+  const dhikrTarget = tasbih?.target ?? practice?.objectives.istighfarPerDay ?? 33;
+  const dhikrCount = tasbih?.count ?? 0;
+  const missions: MissionProps[] = [
+    { testID: 'home-ring-prayers', icon: 'prayer', tone: 'prayer', title: t('missions.prayers'), sub: t('missions.prayersSub', { done }), done: done >= PRAYERS.length, progress: done / PRAYERS.length, onPress: () => router.push('/prayers') },
+    ...challenges.map((c): MissionProps => ({
+      testID: `home-challenge-${c.type}`,
+      icon: 'shield',
+      tone: 'goal',
+      title: c.locked ? t('missions.locked') : c.type === 'masturbation_porn' ? t(c.direct ? 'missions.cleanDirect' : 'missions.cleanDiscreet') : t('missions.challenge'),
+      sub: c.locked ? '🔒' : c.left !== null ? t('missions.left', { n: c.left }) : t('missions.streak', { n: c.streak }),
+      done: c.cleanToday,
+      ongoing: true,
+      onPress: () => router.push(c.locked ? '/struggles' : `/struggles/${c.id}`),
+    })),
+    { testID: 'home-tasbih', icon: 'beads', tone: 'dhikr', title: t('missions.dhikr', { n: dhikrTarget }), sub: t('missions.dhikrSub', { count: dhikrCount, n: dhikrTarget }), done: dhikrCount >= dhikrTarget, progress: dhikrCount / Math.max(1, dhikrTarget), onPress: () => router.push('/tasbih'), a11y: t('home.tasbihShortcut', { count: dhikrCount, target: dhikrTarget }) },
+    ...(target > 0 ? [{ testID: 'home-quran', icon: 'book', tone: 'quran', title: t('missions.quran', { n: target }), sub: t('missions.quranSub', { done: pagesToday, n: target }), done: pagesToday >= target, progress: pagesToday / target, onPress: () => router.push('/quran'), a11y: t('home.quranShortcut', { n: pagesToday, target }) } as MissionProps] : []),
+  ];
+  const missionsDone = missions.filter((m) => m.done).length;
   const nextName = next ? t(next.jumuah ? 'prayer.jumuah' : `prayer.${next.name}`) : null;
   const countdown = mins < 60 ? t('ui.inMinutes', { m: mins }) : t('prayers.countdown', { h: Math.floor(mins / 60), m: mins % 60 });
 
   const header = (
     <Hero
       photo={next?.name ?? 'makkahArch'}
-      height={330}
+      height={300}
       testID="home-hero"
       top={
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -127,7 +137,14 @@ export default function Home() {
               </Row>
             ) : null}
           </View>
-          <IconButton glass icon="user" label={t('ui.openProfile')} testID="home-profile" onPress={() => router.push('/profile')} />
+          <View style={{ alignItems: 'center', gap: space.s }}>
+            <IconButton glass icon="user" label={t('ui.openProfile')} testID="home-profile" onPress={() => router.push('/profile')} />
+            {streak > 0 ? (
+              <View testID="home-streak" style={{ backgroundColor: 'rgba(12,20,17,0.42)', borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 }}>
+                <T v="small" onPhoto style={{ color: '#FFFFFF', fontFamily: th.font.heavy }}>{`🔥 ${streak}`}</T>
+              </View>
+            ) : null}
+          </View>
         </Row>
       }
     >
@@ -159,6 +176,8 @@ export default function Home() {
 
   return (
     <Screen testID="screen-s07" tabbed header={header} gap={space.x3}>
+      <MissionsCard missions={missions} done={missionsDone} onAdd={challenges.length === 0 ? () => router.push('/struggles/new') : undefined} />
+
       {practice ? (
         <Row style={{ justifyContent: 'space-between' }}>
           <Badge icon="leaf" testID="home-level" label={t('home.level', { level: t(`levels.${practice.level}`) })} />
@@ -168,68 +187,8 @@ export default function Home() {
 
       {coach ? <CoachCard k={coach.key} n={coach.n} onPress={() => router.push('/prayers')} /> : null}
 
-      <Section title={t('ui.myProgress')} testID="home-progress">
-        <View style={{ gap: space.m }}>
-          <Row gap={space.m} style={{ alignItems: 'stretch' }}>
-            <Tile tone="prayer" icon="prayer" value={`${done}/${PRAYERS.length}`} label={t('ui.ringPrayers')} progress={done / PRAYERS.length} onPress={() => router.push('/prayers')} testID="home-ring-prayers" />
-            <Tile
-              tone="dhikr"
-              icon="beads"
-              value={String(tasbih?.count ?? 0)}
-              label={t('ui.ringDhikr')}
-              progress={tasbih ? tasbih.count / Math.max(1, tasbih.target) : 0}
-              onPress={() => router.push('/tasbih')}
-              testID="home-tasbih"
-              a11y={t('home.tasbihShortcut', { count: tasbih?.count ?? 0, target: tasbih?.target ?? practice?.objectives.istighfarPerDay ?? 33 })}
-            />
-          </Row>
-          <Row gap={space.m} style={{ alignItems: 'stretch' }}>
-            <Tile
-              tone="quran"
-              icon="book"
-              value={target > 0 ? `${pagesToday}/${target}` : String(pagesToday)}
-              label={t('ui.ringQuran')}
-              progress={target > 0 ? pagesToday / target : 0}
-              onPress={() => router.push('/quran')}
-              testID="home-quran"
-              a11y={t('home.quranShortcut', { n: pagesToday, target })}
-            />
-            <Tile
-              tone="goal"
-              icon="target"
-              value={active ? `${goalDays}/${STABILIZE_SUCCESS}` : '—'}
-              label={t('ui.ringGoal')}
-              progress={active ? goalDays / STABILIZE_SUCCESS : 0}
-              onPress={() => router.push('/goals')}
-              testID="home-goal-ring"
-            />
-          </Row>
-        </View>
-      </Section>
-
       {proposal && proposal.decision === 'pending' ? <ProposalCard proposal={proposal} /> : null}
 
-      <Appear delay={120}>
-        <PressScale testID="home-priority" onPress={() => router.push('/goals')} label={priorityText}>
-          <View style={{ backgroundColor: th.c.deep, borderRadius: radius.xl, padding: space.xl, gap: space.m, overflow: 'hidden' }}>
-            {/* formes décoratives pleines (menthe / soleil) */}
-            <View style={{ position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: th.c.sage, opacity: 0.22, top: -50, end: -40 }} />
-            <View style={{ position: 'absolute', width: 70, height: 70, borderRadius: 35, backgroundColor: th.c.gold, opacity: 0.35, bottom: -20, end: 40 }} />
-            <Row gap={space.s}>
-              <Icon name="sparkle" size={18} color={th.c.gold} />
-              <T v="eyebrow" color={th.c.gold}>{t('ui.priorityEyebrow')}</T>
-            </Row>
-            <T v="h1" color={th.c.onDeep} style={{ lineHeight: 30 * th.scale }}>{priorityText}</T>
-            {active ? (
-              <T v="small" color={th.c.onDeep} style={{ opacity: 0.85 }}>{`${t('home.todayGoal')} · ${t(`goals.target.${active.type}`, { n: active.target })}`}</T>
-            ) : null}
-            <Row gap={6}>
-              <T v="accent" color={th.c.onDeep} style={{ fontSize: 14 * th.scale, fontFamily: th.font.bold }}>{t('ui.priorityCta')}</T>
-              <Icon name="arrow" size={16} color={th.c.onDeep} flipRtl />
-            </Row>
-          </View>
-        </PressScale>
-      </Appear>
 
       <Section title={t('ui.inspiration')}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.m, paddingEnd: space.xs }} style={{ marginHorizontal: -20, paddingHorizontal: 20 }}>
@@ -274,6 +233,68 @@ export default function Home() {
         </Row>
       </PressScale>
     </Screen>
+  );
+}
+
+interface MissionProps {
+  testID: string; icon: IconName; tone: 'prayer' | 'dhikr' | 'quran' | 'goal'; title: string; sub: string; done: boolean; ongoing?: boolean; progress?: number; onPress: () => void; a11y?: string;
+}
+
+/** « Tes missions du jour » : la liste directe et simple de ce qu'il y a à faire aujourd'hui. */
+function MissionsCard({ missions, done, onAdd }: { missions: MissionProps[]; done: number; onAdd?: () => void }) {
+  const { t } = useTranslation();
+  const th = useTheme();
+  const all = done === missions.length;
+  return (
+    <View testID="home-missions" style={{ gap: space.m }}>
+      <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <T v="h1" style={{ fontFamily: th.font.display, flexShrink: 1 }}>{t('missions.title')}</T>
+        <View style={{ backgroundColor: all ? th.c.primary : th.c.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5 }}>
+          <T v="small" testID="home-missions-count" color={all ? th.c.onPrimary : th.c.text} style={{ fontFamily: th.font.heavy }}>{all ? t('missions.allDone') : t('missions.progress', { done, total: missions.length })}</T>
+        </View>
+      </Row>
+      <Progress value={done / Math.max(1, missions.length)} height={10} />
+      <View style={{ gap: space.s }}>
+        {missions.map((m) => <MissionRow key={m.testID} {...m} />)}
+        {onAdd ? (
+          <PressScale testID="home-add-challenge" onPress={onAdd} label={t('missions.addChallenge')}>
+            <Row gap={space.m} style={{ borderRadius: radius.l, padding: space.l, borderWidth: 1.5, borderStyle: 'dashed', borderColor: th.c.hairline }}>
+              <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: th.c.tintGoal, alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="plus" size={20} color={th.dark ? '#FF9F7A' : '#B4471C'} stroke={2.2} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <T style={{ fontFamily: th.font.bold }}>{t('missions.addChallenge')}</T>
+                <T v="small">{t('missions.addChallengeSub')}</T>
+              </View>
+            </Row>
+          </PressScale>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+function MissionRow({ testID, icon, tone, title, sub, done, ongoing, progress, onPress, a11y }: MissionProps) {
+  const { t } = useTranslation();
+  const th = useTheme();
+  const bg = { prayer: th.c.tintPrayer, dhikr: th.c.tintDhikr, quran: th.c.tintQuran, goal: th.c.tintGoal }[tone];
+  const ink = th.dark ? { prayer: '#6FE3AE', dhikr: '#B9A8FF', quran: '#F2C66B', goal: '#FF9F7A' }[tone] : { prayer: '#0E6E4E', dhikr: '#5B45C2', quran: '#8A5A00', goal: '#B4471C' }[tone];
+  return (
+    <PressScale testID={testID} onPress={onPress} label={`${a11y ?? title}, ${done ? t('missions.a11yDone') : t('missions.a11yTodo')}`}>
+      <Row gap={space.m} style={{ backgroundColor: th.c.surface, borderRadius: radius.l, padding: space.m, paddingEnd: space.l, borderWidth: StyleSheet.hairlineWidth, borderColor: th.c.hairline }}>
+        <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name={icon} size={22} color={ink} stroke={2} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T style={{ fontFamily: th.font.bold, textDecorationLine: done && !ongoing ? 'line-through' : 'none', opacity: done && !ongoing ? 0.75 : 1 }}>{title}</T>
+          <T v="small">{sub}</T>
+          {progress !== undefined && !done ? <View style={{ marginTop: 4 }}><Progress value={progress} height={4} color={ink} /></View> : null}
+        </View>
+        <View style={{ width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: done ? th.c.primary : th.c.hairline, backgroundColor: done ? th.c.primary : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+          {done ? <Icon name="check" size={17} color={th.c.onPrimary} stroke={2.6} /> : null}
+        </View>
+      </Row>
+    </PressScale>
   );
 }
 

@@ -9,6 +9,7 @@ Choix éditoriaux : architecture, paysages, objets ; aucun visage reconnaissable
 
 | Fichier | Usage dans l'app | Source (identifiant Unsplash) |
 |---|---|---|
+| home-night.jpg | Accueil — image principale (illustration : silhouette de dos avec tasbih, croissant, mosquée la nuit) | Illustration fournie par le propriétaire du projet |
 | fajr.jpg | Ambiance Fajr (dunes à l'aube) | https://images.unsplash.com/photo-1486314030120-d5ab85fe58cd |
 | dhuhr.jpg | Ambiance Dhuhr (Masjid an-Nabawi, Médine) | https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa |
 | asr.jpg | Ambiance Asr (Dôme vert, Médine) | https://images.unsplash.com/photo-1646424857576-2a66db82a65c |

@@ -1,6 +1,6 @@
 /**
  * Modèles VALIDÉS embarqués (repli de M14 : quota, erreur, filtre, interrupteur) — `text_source = template`.
- * Ton tutoyé, bienveillant, aucun reproche, aucun texte religieux généré. À valider 🔍 (Q20).
+ * Ton « pote bienveillant » (jeunes 15-25 ans), tutoyé, aucun reproche, aucun texte religieux généré. À valider 🔍 (Q20).
  */
 import type { Locale } from './locale';
 
@@ -10,54 +10,54 @@ export type ProposalKind = 'step_up' | 'level_up' | 'lighten' | 'recovery_plan';
 
 export const PROPOSAL_TEMPLATES: Readonly<Record<ProposalKind, { title: L10n; body: L10n }>> = {
   step_up: {
-    title: { fr: 'On ajoute une prière ?', en: 'Add one more prayer?', ar: 'نضيف صلاة؟' },
+    title: { fr: 'On monte d’un cran ?', en: 'Level up a notch?', ar: 'نرفع المستوى قليلًا؟' },
     body: {
-      fr: "Tu tiens bien ton rythme depuis deux semaines. On ajoute {{prayer}} à tes rappels ? Tu peux dire non, rien ne change.",
-      en: "You've kept your rhythm for two weeks. Shall we add {{prayer}} to your reminders? You can say no, nothing changes.",
-      ar: 'حافظت على وتيرتك منذ أسبوعين. هل نضيف {{prayer}} إلى تذكيراتك؟ يمكنك الرفض ولن يتغير شيء.',
+      fr: 'Deux semaines que tu tiens le rythme, tu gères 🔥 On ajoute {{prayer}} à tes rappels ? Si c’est non, aucun souci.',
+      en: 'Two weeks holding the rhythm, you got this 🔥 Add {{prayer}} to your reminders? If not, no worries.',
+      ar: 'أسبوعان وأنت محافظ على الإيقاع، ما شاء الله عليك 🔥 نضيف {{prayer}} إلى تذكيراتك؟ وإن لم ترد، لا مشكلة.',
     },
   },
   level_up: {
-    title: { fr: 'Prêt pour le niveau suivant ?', en: 'Ready for the next level?', ar: 'مستعد للمستوى التالي؟' },
+    title: { fr: 'Prêt pour le next level ?', en: 'Ready for the next level?', ar: 'جاهز للمستوى التالي؟' },
     body: {
-      fr: 'Ta régularité est solide. On te propose de passer au niveau {{level}}. Rien ne change sans ton « oui ».',
-      en: 'Your consistency is solid. We suggest moving to the {{level}} level. Nothing changes without your "yes".',
-      ar: 'انتظامك قوي. نقترح عليك الانتقال إلى مستوى {{level}}. لن يتغير شيء دون موافقتك.',
+      fr: 'T’es régulier, c’est solide 💪 On passe au niveau {{level}} ? Rien ne bouge sans ton « oui ».',
+      en: 'You’re consistent, that’s solid 💪 Move up to {{level}}? Nothing changes without your “yes”.',
+      ar: 'انتظامك قوي 💪 ننتقل إلى مستوى {{level}}؟ لا شيء يتغيّر دون موافقتك.',
     },
   },
   lighten: {
-    title: { fr: 'On allège un peu ?', en: 'Lighten things a little?', ar: 'نخفف قليلًا؟' },
+    title: { fr: 'On lève un peu le pied ?', en: 'Ease off a little?', ar: 'نخفّف قليلًا؟' },
     body: {
-      fr: "Ces derniers jours ont été chargés, c'est normal. On allège tes objectifs pour repartir tranquillement ?",
-      en: "The last few days have been busy, that's normal. Shall we lighten your goals to restart gently?",
-      ar: 'كانت الأيام الأخيرة مزدحمة، وهذا طبيعي. هل نخفف أهدافك لنبدأ بهدوء؟',
+      fr: 'Grosse période, ça arrive à tout le monde. On allège tes objectifs pour repartir tranquille ?',
+      en: 'Busy stretch, happens to everyone. Lighten your goals and restart chill?',
+      ar: 'فترة مزدحمة، يحدث هذا للجميع. نخفّف أهدافك لنعود بهدوء؟',
     },
   },
   recovery_plan: {
-    title: { fr: 'Content de te revoir', en: 'Good to see you', ar: 'سعداء برؤيتك' },
+    title: { fr: 'Trop content de te revoir', en: 'So good to see you back', ar: 'سعداء جدًا بعودتك' },
     body: {
-      fr: "On reprend tranquillement, avec un seul objectif à la fois, à ton rythme.",
-      en: 'We restart gently, with one goal at a time, at your pace.',
-      ar: 'نبدأ بهدوء، بهدف واحد في كل مرة، على راحتك.',
+      fr: 'On repart ensemble, un objectif à la fois. Pas de pression.',
+      en: 'We go again together, one goal at a time. No pressure.',
+      ar: 'نعود معًا، هدفًا بعد هدف. بلا ضغط.',
     },
   },
 };
 
 /** Mots du jour validés (repli de M14-F1). */
 export const WORD_OF_DAY: readonly L10n[] = [
-  { fr: "Un petit pas aujourd'hui vaut mieux qu'un grand pas jamais fait.", en: 'A small step today beats a big step never taken.', ar: 'خطوة صغيرة اليوم خير من خطوة كبيرة لا تُخطى أبدًا.' },
-  { fr: 'La régularité compte plus que la quantité.', en: 'Consistency matters more than quantity.', ar: 'الاستمرار أهم من الكثرة.' },
-  { fr: 'Chaque prière est un nouveau départ.', en: 'Every prayer is a fresh start.', ar: 'كل صلاة بداية جديدة.' },
-  { fr: "Prends un moment pour souffler, puis avance.", en: 'Take a moment to breathe, then move forward.', ar: 'خذ لحظة لتتنفس، ثم تقدّم.' },
-  { fr: 'Tu fais de ton mieux, et ça compte.', en: "You're doing your best, and that counts.", ar: 'أنت تبذل جهدك، وهذا مهم.' },
-  { fr: 'Commence par ce qui est facile, le reste suivra.', en: 'Start with what is easy, the rest will follow.', ar: 'ابدأ بالسهل، وسيتبعه الباقي.' },
-  { fr: 'Ton effort est vu, même quand personne ne le voit.', en: 'Your effort is seen, even when no one sees it.', ar: 'جهدك مرئي، حتى عندما لا يراه أحد.' },
+  { fr: 'Un petit pas aujourd’hui, c’est mieux qu’un grand pas jamais fait.', en: 'A small step today beats a big step never taken.', ar: 'خطوة صغيرة اليوم أفضل من خطوة كبيرة لا تأتي أبدًا.' },
+  { fr: 'Mieux vaut peu mais régulier que beaucoup une fois.', en: 'A little every day beats a lot once.', ar: 'قليل دائم خير من كثير منقطع.' },
+  { fr: 'Chaque prière, c’est un reset ✨', en: 'Every prayer is a reset ✨', ar: 'كل صلاة بداية جديدة ✨' },
+  { fr: 'Souffle un coup, puis on avance.', en: 'Take a breath, then let’s move.', ar: 'خذ نفسًا، ثم يلا نكمل.' },
+  { fr: 'Tu fais de ton mieux, et ça compte grave.', en: 'You’re doing your best, and that really counts.', ar: 'أنت تبذل جهدك، وهذا مهم جدًا.' },
+  { fr: 'Commence par le plus simple, le reste va suivre.', en: 'Start with the easy part, the rest will follow.', ar: 'ابدأ بالأسهل، والباقي سيأتي.' },
+  { fr: 'Même si personne te voit, Lui Il te voit.', en: 'Even when no one sees you, He sees you.', ar: 'حتى لو لم يرك أحد، فهو سبحانه يراك.' },
 ];
 
 export const ENCOURAGEMENTS: readonly L10n[] = [
-  { fr: 'Bien joué pour aujourd’hui.', en: 'Well done today.', ar: 'أحسنت اليوم.' },
-  { fr: 'Continue, tu es sur la bonne voie.', en: "Keep going, you're on the right track.", ar: 'واصل، أنت على الطريق الصحيح.' },
-  { fr: 'Une journée de plus, une force de plus.', en: 'One more day, one more strength.', ar: 'يوم إضافي، قوة إضافية.' },
+  { fr: 'Tu gères aujourd’hui 🔥', en: 'You crushed it today 🔥', ar: 'أبدعت اليوم 🔥' },
+  { fr: 'Lâche rien, t’es sur la bonne voie 💪', en: 'Keep going, you’re on the right track 💪', ar: 'لا تستسلم، أنت على الطريق الصحيح 💪' },
+  { fr: 'Un jour de plus, un niveau de plus.', en: 'One more day, one more level. That’s a W.', ar: 'يوم إضافي، مستوى إضافي.' },
 ];
 
 export const fillTemplate = (tpl: string, vars: Record<string, string | number>): string => tpl.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(vars[k] ?? ''));

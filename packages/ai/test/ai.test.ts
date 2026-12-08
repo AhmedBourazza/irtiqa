@@ -196,3 +196,12 @@ describe('quotas M8-F1, RRF, citations', () => {
     expect(verifyCitations([{ source: 'bukhari', ref: '1' }, { source: 'BUKHARI', ref: '1 ' }, { source: 'muslim', ref: '1' }], p)).toEqual({ verified: [{ source: 'bukhari', ref: '1' }], rejected: 1 });
   });
 });
+
+describe('filtres v5 : nouveaux défis jamais nommés, ton jeune accepté', () => {
+  it.each(['Lâche rien sur la médisance', 'Stop the backbiting today', 'اترك الغيبة', 'Moins de musique ce soir', 'Arrête de scroller', 'Fini la procrastination'])('rejette « %s »', (txt) => {
+    expect(filterGenerated(txt).reasons).toContain('struggle_named');
+  });
+  it.each(['Tu gères aujourd’hui 🔥', 'You got this, keep stacking those days 💪', 'يلا نبدأ، أنت بطل ✨'])('accepte « %s »', (txt) => {
+    expect(filterGenerated(txt).ok).toBe(true);
+  });
+});

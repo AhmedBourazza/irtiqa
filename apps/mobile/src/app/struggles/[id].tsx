@@ -1,6 +1,6 @@
 /** S14 — détail d'un défi : compteur, record, palier, rechute (message imposé + annulation 10 min), aide. */
 import { rowDir } from '../../ui/direction';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { TRACKING, canUndo, dayKey, encouragement, lastNDays } from '@irtiqa/cor
 import { RELAPSE_MESSAGE, STRUGGLE_MESSAGES, fill } from '@irtiqa/content';
 import { Appear, Button, Card, Icon, Notice, Ring, Row, Screen, Section, T, TopBar, radius, space } from '../../ui';
 import { ProgramPanel } from '../../features/struggles/Program';
+import { StoryCard, shareStory } from '../../features/badges/Share';
 import { checkinStats, deactivate, declareRelapse, streakOf, undoRelapse, useM4 } from '../../features/struggles/store';
 import { now } from '../../lib/time';
 import { useTheme } from '../../lib/theme';
@@ -22,6 +23,7 @@ export default function StruggleDetail() {
   const allRelapses = useM4((st) => st.relapses);
   const relapses = useMemo(() => allRelapses.filter((r) => r.struggle_id === id), [allRelapses, id]);
   useM4((st) => st.checkins);
+  const story = useRef<React.ComponentRef<typeof View>>(null);
   const [lastRelapse, setLastRelapse] = useState<{ id: string; record: number } | null>(null);
   const [confirmOff, setConfirmOff] = useState(false);
   if (!s) return null;
@@ -67,6 +69,15 @@ export default function StruggleDetail() {
         {msg.key ? (
           <Notice tone="gold" icon="sparkle">
             <T testID="m4-encouragement" color={th.c.accent}>{fill(STRUGGLE_MESSAGES[msg.key][th.locale], { days: msg.days })}</T>
+            {msg.key === 'record_beaten' ? (
+              <>
+                <Button small kind="soft" icon="sparkle" testID="m4-share-record" title={t('share.recordButton')} onPress={() => void shareStory(story, t('share.record', { n: msg.days }))} />
+                {/* image neutre : jamais le type ni le nom du défi */}
+                <View style={{ position: 'absolute', left: -4000, top: 0 }} pointerEvents="none">
+                  <StoryCard cardRef={story} emoji="💪" title={t('share.record', { n: msg.days }).replace(' #Irtiqa', '')} line={t('coach.habit')} />
+                </View>
+              </>
+            ) : null}
           </Notice>
         ) : null}
       </View>

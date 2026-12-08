@@ -8,7 +8,7 @@ import { addStruggle } from '../../features/struggles/store';
 import { now } from '../../lib/time';
 import { useTheme } from '../../lib/theme';
 
-const TYPES: StruggleType[] = ['masturbation_porn', 'digital', 'motivation', 'social_pressure', 'bad_company', 'anger', 'anxiety', 'free'];
+const TYPES: StruggleType[] = ['masturbation_porn', 'screen_time', 'sleep_fajr', 'procrastination', 'self_esteem', 'gossip', 'music', 'digital', 'motivation', 'social_pressure', 'bad_company', 'anger', 'anxiety', 'free'];
 
 export default function NewStruggle() {
   const { t } = useTranslation();
@@ -40,7 +40,7 @@ export default function NewStruggle() {
       </Section>
       <Field testID="m4-label" icon="bookmark" label={t('struggles.label')} placeholder={t('struggles.defaultLabel')} value={label} onChangeText={setLabel} maxLength={40} />
       <Field testID="m4-start" icon="calendar" label={t('struggles.startDate')} value={start} onChangeText={setStart} placeholder="YYYY-MM-DD" maxLength={10} error={err ? t('struggles.startInvalid') : null} />
-      {type === 'digital' ? <Field testID="m4-rule" icon="clock" label={t('struggles.rule')} value={rule} onChangeText={setRule} maxLength={80} /> : null}
+      {type === 'digital' || type === 'screen_time' ? <Field testID="m4-rule" icon="clock" label={t('struggles.rule')} value={rule} onChangeText={setRule} maxLength={80} /> : null}
       <Row gap={space.s} style={{ alignItems: 'flex-start' }}>
         <Icon name="lock" size={16} color={th.c.textMuted} />
         <T v="small" style={{ flex: 1 }}>{t('struggles.private')}</T>

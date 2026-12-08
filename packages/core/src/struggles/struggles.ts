@@ -12,6 +12,12 @@ export type StruggleType =
   | 'bad_company'
   | 'anger'
   | 'anxiety'
+  | 'screen_time'
+  | 'procrastination'
+  | 'self_esteem'
+  | 'gossip'
+  | 'music'
+  | 'sleep_fajr'
   | 'free';
 
 /** Type de suivi de chaque lutte (M4-F7). L'anxiété / déprime n'a JAMAIS de streak « sans déprime ». */
@@ -23,6 +29,12 @@ export const TRACKING: Record<StruggleType, 'streak' | 'checkin_streak' | 'cumul
   bad_company: 'checkin_streak',
   anger: 'streak',
   anxiety: 'mood',
+  screen_time: 'checkin_streak', // « as-tu respecté ta limite ? »
+  procrastination: 'checkin_streak', // « as-tu avancé sur ton objectif ? »
+  self_esteem: 'mood', // humeur, jamais de streak
+  gossip: 'streak', // jours sans médire
+  music: 'streak',
+  sleep_fajr: 'checkin_streak', // « couché avant minuit ? »
   free: 'streak',
 };
 

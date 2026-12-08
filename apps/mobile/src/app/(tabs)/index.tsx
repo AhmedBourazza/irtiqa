@@ -10,7 +10,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import {
-  HIJRI_MONTHS, PRAYERS, addDays, coachMessage, displayedStatus, nextPrayer, pagesReadOn, prayerStreak, toHijri, type Proposal,
+  BADGES, HIJRI_MONTHS, PRAYERS, addDays, coachMessage, displayedStatus, nextPrayer, pagesReadOn, prayerStreak, toHijri, type Proposal,
 } from '@irtiqa/core';
 import { hadithForDay } from '@irtiqa/content';
 import {
@@ -21,6 +21,8 @@ import { useNow, usePrayerDays } from '../../features/prayers/hooks';
 import { ProposalCard } from '../../features/prayers/ProposalCard';
 import { useCityName } from '../../features/city/useCityName';
 import { homeMissions, useM4Version } from '../../features/struggles/selectors';
+import { useBadges } from '../../features/badges/store';
+import { useGratitude } from '../../features/gratitude/store';
 import { wordOfDay } from '../../lib/aiPack';
 import { formatDate, formatTime } from '../../lib/time';
 import { dayIndex } from '../../lib/day';
@@ -48,6 +50,8 @@ export default function Home() {
   const createdAt = useApp((s) => s.profile?.createdAt);
   const hijriOffset = useApp((s) => s.settings.hijriOffset);
   const city = useCityName();
+  const badgeCount = useBadges((s) => s.unlocked.length);
+  const shukrToday = useGratitude((s) => s.entries.some((e) => e.day === today));
   const [proposal, setProposal] = useState<Proposal | null>(null);
 
   useEffect(() => {
@@ -118,7 +122,8 @@ export default function Home() {
 
   const header = (
     <Hero
-      photo={next?.name ?? 'makkahArch'}
+      photo="homeNight"
+      focus={0.72}
       height={300}
       testID="home-hero"
       top={
@@ -177,6 +182,14 @@ export default function Home() {
   return (
     <Screen testID="screen-s07" tabbed header={header} gap={space.x3}>
       <MissionsCard missions={missions} done={missionsDone} onAdd={challenges.length === 0 ? () => router.push('/struggles/new') : undefined} />
+
+      <Section title={t('space.title')}>
+        <Row gap={space.m} style={{ alignItems: 'stretch' }}>
+          <SpaceTile testID="home-badges" tone="quran" emoji="🏆" title={t('space.badges')} sub={t('space.badgesSub', { n: badgeCount, total: BADGES.length })} onPress={() => router.push('/badges')} />
+          <SpaceTile testID="home-gratitude" tone="prayer" emoji="🤲" title={t('space.gratitude')} sub={shukrToday ? t('space.gratitudeDone') : t('space.gratitudeTodo')} onPress={() => router.push('/gratitude')} />
+          <SpaceTile testID="home-faq" tone="dhikr" emoji="💬" title={t('space.faq')} sub={t('space.faqSub')} onPress={() => router.push('/faq')} />
+        </Row>
+      </Section>
 
       {practice ? (
         <Row style={{ justifyContent: 'space-between' }}>
@@ -278,7 +291,7 @@ function MissionRow({ testID, icon, tone, title, sub, done, ongoing, progress, o
   const { t } = useTranslation();
   const th = useTheme();
   const bg = { prayer: th.c.tintPrayer, dhikr: th.c.tintDhikr, quran: th.c.tintQuran, goal: th.c.tintGoal }[tone];
-  const ink = th.dark ? { prayer: '#6FE3AE', dhikr: '#B9A8FF', quran: '#F2C66B', goal: '#FF9F7A' }[tone] : { prayer: '#0E6E4E', dhikr: '#5B45C2', quran: '#8A5A00', goal: '#B4471C' }[tone];
+  const ink = th.dark ? { prayer: '#4CF0A8', dhikr: '#B9A8FF', quran: '#FFCB5C', goal: '#FF9F7A' }[tone] : { prayer: '#0A7350', dhikr: '#5B45C2', quran: '#8A5300', goal: '#9E3A12' }[tone];
   return (
     <PressScale testID={testID} onPress={onPress} label={`${a11y ?? title}, ${done ? t('missions.a11yDone') : t('missions.a11yTodo')}`}>
       <Row gap={space.m} style={{ backgroundColor: th.c.surface, borderRadius: radius.l, padding: space.m, paddingEnd: space.l, borderWidth: StyleSheet.hairlineWidth, borderColor: th.c.hairline }}>
@@ -304,7 +317,7 @@ function CoachCard({ k, n, onPress }: { k: string; n?: number; onPress: () => vo
   const th = useTheme();
   const good = k === 'firstToday' || k === 'habit' || k === 'allDone';
   const icon: IconName = k === 'allDone' ? 'check' : k === 'habit' ? 'flame' : k === 'restart' ? 'sunrise' : k === 'firstToday' ? 'sparkle' : 'heart';
-  const ink = th.dark ? (good ? '#6FE3AE' : '#F2C66B') : good ? '#0E6E4E' : '#8A5A00';
+  const ink = th.dark ? (good ? '#4CF0A8' : '#FFCB5C') : good ? '#0A7350' : '#8A5300';
   return (
     <Appear>
       <PressScale testID="home-coach" onPress={onPress} label={t(`coach.${k}Title`, { n })}>
@@ -323,11 +336,24 @@ function CoachCard({ k, n, onPress }: { k: string; n?: number; onPress: () => vo
   );
 }
 
+/** « Ton espace » : badges, journal de shukr, questions sans jugement. */
+function SpaceTile({ emoji, title, sub, onPress, testID, tone }: { emoji: string; title: string; sub: string; onPress: () => void; testID: string; tone: 'prayer' | 'dhikr' | 'quran' }) {
+  const th = useTheme();
+  const bg = { prayer: th.c.tintPrayer, dhikr: th.c.tintDhikr, quran: th.c.tintQuran }[tone];
+  return (
+    <PressScale testID={testID} onPress={onPress} label={`${title} · ${sub}`} outerStyle={{ flex: 1 }} style={{ flex: 1, backgroundColor: bg, borderRadius: radius.l, padding: space.m, gap: space.xs, minHeight: 112 }}>
+      <T style={{ fontSize: 26, lineHeight: 34 }}>{emoji}</T>
+      <T style={{ fontFamily: th.font.bold }} numberOfLines={1}>{title}</T>
+      <T v="small" color={th.c.textMuted} numberOfLines={2}>{sub}</T>
+    </PressScale>
+  );
+}
+
 /** Raccourci : pastille ronde colorée + libellé. */
 function Shortcut({ icon, label, onPress, testID, tone }: { icon: IconName; label: string; onPress: () => void; testID?: string; tone: 'prayer' | 'dhikr' | 'quran' | 'goal' }) {
   const th = useTheme();
   const bg = { prayer: th.c.tintPrayer, dhikr: th.c.tintDhikr, quran: th.c.tintQuran, goal: th.c.tintGoal }[tone];
-  const ink = th.dark ? { prayer: '#6FE3AE', dhikr: '#B9A8FF', quran: '#F2C66B', goal: '#FF9F7A' }[tone] : { prayer: '#0E6E4E', dhikr: '#5B45C2', quran: '#8A5A00', goal: '#B4471C' }[tone];
+  const ink = th.dark ? { prayer: '#4CF0A8', dhikr: '#B9A8FF', quran: '#FFCB5C', goal: '#FF9F7A' }[tone] : { prayer: '#0A7350', dhikr: '#5B45C2', quran: '#8A5300', goal: '#9E3A12' }[tone];
   return (
     <PressScale testID={testID} onPress={onPress} label={label} style={{ alignItems: 'center', gap: space.s, width: 76 }}>
       <View style={{ width: 62, height: 62, borderRadius: 22, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>

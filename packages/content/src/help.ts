@@ -50,27 +50,27 @@ export const RELAPSE_MESSAGE: Readonly<Record<Locale, string>> = {
   ar: 'لا بأس، اذهب واستحم، توضأ، استغفر، ولنبدأ من جديد. رقمك القياسي {{record}} يومًا، يمكنك تجاوزه.',
 };
 
-/** M4-F4 — encouragements aux paliers (ton « grand frère / grande sœur », tutoiement) 🔍. */
+/** M4-F4 — encouragements aux paliers (ton « pote bienveillant », tutoiement, 1 emoji max) 🔍. */
 export const STRUGGLE_MESSAGES: Readonly<Record<'milestone' | 'record_equaled' | 'record_beaten' | 'after_relapse', Readonly<Record<Locale, string>>>> = {
   milestone: {
-    fr: '{{days}} jour(s) ! Chaque jour compte, continue comme ça.',
-    en: '{{days}} day(s)! Every day counts, keep going.',
-    ar: '{{days}} يوم! كل يوم له قيمته، واصل.',
+    fr: '{{days}} jour(s) d’affilée, c’est chaud 💪 Lâche rien.',
+    en: '{{days}} day(s) in a row, that’s big 💪 Keep stacking those days.',
+    ar: '{{days}} يوم متتالٍ، ما شاء الله عليك 💪 لا تتوقف.',
   },
   record_equaled: {
-    fr: 'Tu as égalé ton record : {{days}} jours. Demain, tu le bats.',
-    en: "You've matched your record: {{days}} days. Tomorrow you beat it.",
-    ar: 'لقد عادلت رقمك القياسي: {{days}} يومًا. غدًا تتجاوزه.',
+    fr: 'Record égalé : {{days}} jours. Demain, tu le pulvérises 🔥',
+    en: 'Record matched: {{days}} days. Tomorrow you smash it 🔥',
+    ar: 'عادلت رقمك القياسي: {{days}} يومًا. غدًا تحطّمه 🔥',
   },
   record_beaten: {
-    fr: 'Nouveau record : {{days}} jours. Bravo, sincèrement.',
-    en: 'New record: {{days}} days. Well done, truly.',
-    ar: 'رقم قياسي جديد: {{days}} يومًا. أحسنت حقًا.',
+    fr: 'Nouveau record : {{days}} jours ! Ma sha Allah, t’es un warrior 🔥',
+    en: 'New record: {{days}} days! Ma sha Allah, that’s a W 🔥',
+    ar: 'رقم قياسي جديد: {{days}} يومًا! ما شاء الله، أنت بطل 🔥',
   },
   after_relapse: {
-    fr: "Tu es revenu, c'est ce qui compte. On repart ensemble.",
-    en: "You came back, that's what matters. We start again together.",
-    ar: 'لقد عدت، وهذا هو المهم. نبدأ من جديد معًا.',
+    fr: 'T’es revenu, c’est ça l’essentiel. On est ensemble, on repart.',
+    en: 'You came back, that’s what matters. We’re in this together, let’s go again.',
+    ar: 'عدت، وهذا هو الأهم. نحن معك، يلا نبدأ من جديد.',
   },
 };
 

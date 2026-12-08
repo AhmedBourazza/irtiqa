@@ -11,7 +11,10 @@ import { Rubik_700Bold } from '@expo-google-fonts/rubik/700Bold';
 import { Rubik_800ExtraBold } from '@expo-google-fonts/rubik/800ExtraBold';
 import { Amiri_400Regular } from '@expo-google-fonts/amiri/400Regular';
 import { hydrate, recordOpen, touchDay, useApp } from '../state/store';
-import { hydrateM4, lockM4 } from '../features/struggles/store';
+import { hydrateM4, lockM4, useM4 } from '../features/struggles/store';
+import { hydrateGratitude, useGratitude } from '../features/gratitude/store';
+import { evaluateBadges, hydrateBadges, recordAppOpen } from '../features/badges/store';
+import { BadgeCelebration } from '../features/badges/Celebration';
 import { initI18n, systemLocale } from '../lib/i18n';
 import { mustUpdate, refreshRemoteConfig } from '../lib/config';
 import { reschedule, setupNotifications } from '../lib/notifications';
@@ -21,6 +24,8 @@ import { useTheme } from '../lib/theme';
 
 hydrate();
 hydrateM4();
+hydrateGratitude();
+hydrateBadges();
 initI18n(useApp.getState().profile?.locale ?? systemLocale());
 
 function Gate() {
@@ -37,12 +42,16 @@ function Gate() {
   useEffect(() => {
     if (!onboarded) return;
     touchDay();
+    recordAppOpen();
+    evaluateBadges();
     void reschedule();
     void refreshPack();
     void syncNow();
     const sub = RNAppState.addEventListener('change', (st) => {
       if (st === 'active') {
         recordOpen();
+        recordAppOpen();
+        evaluateBadges();
         touchDay();
         void reschedule();
         void syncNow();
@@ -50,7 +59,18 @@ function Gate() {
         lockM4(); // Mes défis se reverrouille en arrière-plan
       }
     });
-    return () => sub.remove();
+    // badges : recalcul (différé) quand les données locales changent
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const later = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(evaluateBadges, 400);
+    };
+    const unsubs = [useApp.subscribe(later), useM4.subscribe(later), useGratitude.subscribe(later)];
+    return () => {
+      sub.remove();
+      unsubs.forEach((u) => u());
+      if (timer) clearTimeout(timer);
+    };
   }, [onboarded]);
 
   useEffect(() => {
@@ -79,6 +99,7 @@ export default function RootLayout() {
       <StatusBar style={th.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 260, contentStyle: { backgroundColor: th.c.background } }} />
       <Gate />
+      <BadgeCelebration />
     </SafeAreaProvider>
   );
 }

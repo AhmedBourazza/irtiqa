@@ -22,10 +22,13 @@ for (const loc of ['fr', 'en', 'ar']) {
   const json = JSON.parse(readFileSync(join(root, `packages/i18n/src/locales/${loc}.json`), 'utf8'));
   for (const [k, v] of flatten(json)) for (const re of FORBIDDEN[loc]) if (re.test(v)) hits.push(`i18n/${loc}:${k} → ${re}`);
 }
-// modèles embarqués (templates.ts, help.ts) : chaînes fr / en / ar
-for (const f of ['packages/content/src/templates.ts', 'packages/content/src/help.ts']) {
+// Titre de FAQ voulu tel quel : c'est la question de l'utilisateur, citée pour le rassurer (jamais un reproche).
+const ALLOWED = new Set(['J’ai honte de demander', 'I’m too embarrassed to ask', 'أستحي أن أسأل']);
+// modèles embarqués (templates.ts, help.ts, faq.ts) : chaînes fr / en / ar
+for (const f of ['packages/content/src/templates.ts', 'packages/content/src/help.ts', 'packages/content/src/faq.ts']) {
   const src = readFileSync(join(root, f), 'utf8');
   for (const m of src.matchAll(/\b(fr|en|ar):\s*(['"`])((?:\.|(?!\2).)*)\2/g)) {
+    if (ALLOWED.has(m[3])) continue;
     for (const re of FORBIDDEN[m[1]]) if (re.test(m[3])) hits.push(`${f} (${m[1]}) « ${m[3].slice(0, 50)} » → ${re}`);
   }
 }

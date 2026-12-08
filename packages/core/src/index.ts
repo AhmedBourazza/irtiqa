@@ -17,3 +17,5 @@ export * from './m14/segment';
 export * from './quran/quran';
 export * from './calendar/hijriTable';
 export * from './coach/coach';
+export * from './badges/badges';
+export * from './gratitude/gratitude';

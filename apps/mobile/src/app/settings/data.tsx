@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { Button, Icon, IconBadge, Notice, Row, Screen, T, TopBar, radius, space } from '../../ui';
 import { useApp, wipeAll } from '../../state/store';
 import { wipeM4 } from '../../features/struggles/store';
+import { wipeGratitude } from '../../features/gratitude/store';
+import { wipeBadges } from '../../features/badges/store';
 import { api, ApiError } from '../../lib/api';
 import { accessToken, signOut } from '../../lib/auth';
 import { now } from '../../lib/time';
@@ -53,6 +55,8 @@ export default function DataSettings() {
   };
   const wipe = () => {
     wipeM4();
+    wipeGratitude();
+    wipeBadges();
     wipeAll();
     router.replace('/onboarding');
   };

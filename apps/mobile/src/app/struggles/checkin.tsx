@@ -30,7 +30,7 @@ export default function Checkin() {
     <Screen testID="screen-s16" header={header} gap={space.xl}>
       {mode === 'checkin_streak' ? (
         <Card padding={space.xl}>
-          <T v="h2">{t('struggles.limitRespected')}</T>
+          <T v="h2">{t(`struggles.question.${s.type}`, { defaultValue: t('struggles.limitRespected') })}</T>
           <Row>
             <Chip testID="limit-yes" icon="check" label={t('yesno.yes')} selected={saved === 'yes'} onPress={() => answer('limit_respected', 'yes')} />
             <Chip testID="limit-no" label={t('yesno.no')} selected={saved === 'no'} onPress={() => answer('limit_respected', 'no')} />

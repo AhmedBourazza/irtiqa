@@ -32,7 +32,9 @@ const PATTERNS: Record<Exclude<FilterReason, 'length' | 'empty'>, RegExp[]> = {
   // violence (M10-F3)
   violence: [/\btuer\b/, /\bfrapp(er|e)\b/, /\barme(s)?\b/, /\battentat\b/, /\bvengeance\b/, /\bkill\b/, /\bbeat\b/, /\bweapon/, /\battack\b/, /\brevenge\b/, /اقتل/, /سلاح/, /اضرب/, /انتقام/],
   // M4 : jamais le nom de la lutte dans un message
-  struggle_named: [/\bmasturb/, /\bporn/, /\bpornographi/, /\bjeux? d'argent\b/, /\bgambling\b/, /\bالعادة السرية\b/, /\bإباحي/],
+  struggle_named: [/\bmasturb/, /\bporn/, /\bpornographi/, /\bjeux? d'argent\b/, /\bgambling\b/, /\bالعادة السرية\b/, /\bإباحي/,
+    // défis ajoutés (v5) : médisance, musique, procrastination, scroll
+    /\bmedisance\b/, /\bghiba\b/, /\bbackbit/, /\bgossip/, /غيبة/, /\bmusique\b/, /\bmusic\b/, /موسيقى/, /\bprocrastin/, /\bscroll/],
 };
 
 export interface FilterResult {

@@ -1,6 +1,6 @@
 /**
- * Palette Irtiqa v3 (M11-F3) — « chill & casual » : vert émeraude frais, blanc chaud, touches menthe / soleil,
- * teintes pastel par univers (prière, dhikr, Coran, objectifs). Mode sombre profond et vivant.
+ * Palette Irtiqa v4 (M11-F3) — jeune et vibrante : émeraude, menthe électrique, soleil, lavande,
+ * teintes saturées par univers (prière, dhikr, Coran, objectifs). Mode sombre profond et vivant.
  * Contrastes WCAG 2.1 AA vérifiés automatiquement (test `palette.test.ts`, M11-F4).
  * Les couleurs « décoratives » (sage, gold, hairline) ne portent jamais de texte : elles ne sont pas dans CONTRAST_PAIRS.
  */
@@ -42,24 +42,24 @@ export const palettes: Readonly<Record<'light' | 'dark', Palette>> = {
     surfaceAlt: '#EFEAE0',
     text: '#15211B',
     textMuted: '#57625C',
-    primary: '#0E6E4E', // émeraude
+    primary: '#0A7350', // émeraude
     onPrimary: '#FFFFFF',
     deep: '#0F3D2E',
     onDeep: '#F2FBF6',
-    accent: '#8A5A00', // ambre lisible
+    accent: '#8A5300', // ambre lisible
     border: '#8B8679',
     hairline: '#E8E2D6',
     danger: '#B23A33',
     dangerSoft: '#FBE4E1',
-    success: '#1D7A51',
-    chip: '#DDF5E8', // menthe très claire
+    success: '#156E47',
+    chip: '#C6F4DC', // menthe très claire
     onChip: '#0B4A34',
-    sage: '#7ED3A9', // menthe
-    gold: '#F2B84B', // soleil
-    tintPrayer: '#DDF5E8',
-    tintDhikr: '#EAE5FF',
-    tintQuran: '#FFF0C9',
-    tintGoal: '#FFE3D5',
+    sage: '#34D399', // menthe
+    gold: '#FFBE2E', // soleil
+    tintPrayer: '#C6F4DC',
+    tintDhikr: '#E0D7FF',
+    tintQuran: '#FFE48F',
+    tintGoal: '#FFD0B8',
   },
   dark: {
     background: '#0E1412',
@@ -67,24 +67,24 @@ export const palettes: Readonly<Record<'light' | 'dark', Palette>> = {
     surfaceAlt: '#1F2A25',
     text: '#F1F5F2',
     textMuted: '#A9B6AE',
-    primary: '#6FE3AE', // menthe vive
+    primary: '#4CF0A8', // menthe vive
     onPrimary: '#062A1C',
     deep: '#123A2B',
     onDeep: '#EAF8F0',
-    accent: '#F2C66B',
+    accent: '#FFCB5C',
     border: '#6E8177',
     hairline: '#26332D',
     danger: '#FF9F94',
     dangerSoft: '#3A1E1B',
     success: '#8FE0B5',
-    chip: '#16382A',
+    chip: '#114A33',
     onChip: '#DDF5E8',
-    sage: '#3E9C72',
-    gold: '#E0A93E',
-    tintPrayer: '#163528',
-    tintDhikr: '#25213D',
-    tintQuran: '#382E14',
-    tintGoal: '#3A2419',
+    sage: '#22B877',
+    gold: '#FFC233',
+    tintPrayer: '#0F4430',
+    tintDhikr: '#2B2363',
+    tintQuran: '#463808',
+    tintGoal: '#4D2614',
   },
 };
 
@@ -107,6 +107,8 @@ export const CONTRAST_PAIRS: ReadonlyArray<[keyof Palette, keyof Palette, number
   ['textMuted', 'surfaceAlt', 4.5],
   ['danger', 'dangerSoft', 4.5],
   ['success', 'surface', 4.5],
+  ['success', 'chip', 4.5],
+  ['primary', 'chip', 4.5],
   ['text', 'tintPrayer', 4.5],
   ['text', 'tintDhikr', 4.5],
   ['text', 'tintQuran', 4.5],

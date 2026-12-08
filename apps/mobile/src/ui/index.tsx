@@ -21,6 +21,7 @@ import {
   TextInput,
   View,
   useWindowDimensions,
+  type ImageStyle,
   type StyleProp,
   type TextInputProps,
   type TextStyle,
@@ -33,15 +34,16 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../lib/theme';
 import { Icon, type IconName } from './icons';
-import { PHOTOS, type PhotoKey } from './media';
+import { PHOTOS, PHOTO_RATIO, type PhotoKey } from './media';
 import { crossEnd, crossStart, isolateNumbers, rowDir, textStart } from './direction';
 import { duration, layout, nativeDriver, radius, shadow, space, type as typeScale } from './tokens';
 
 export { Icon, type IconName } from './icons';
-export { PHOTOS, photoForPrayer, type PhotoKey } from './media';
+export { PHOTOS, PHOTO_RATIO, photoForPrayer, type PhotoKey } from './media';
 export * from './tokens';
 export * from './direction';
 export { LogoMark, Wordmark } from './Logo';
+export { Confetti } from './Confetti';
 
 /* ───────────────────────────── Texte ───────────────────────────── */
 
@@ -156,17 +158,29 @@ export function TopBar({ title, right, onBack, onPhoto, testID }: { title?: stri
 }
 
 /** Photo plein cadre (couvre son conteneur ; fondu à l'apparition). */
-export function Photo({ photo, label }: { photo: PhotoKey; label?: string }) {
+/**
+ * Photo plein cadre (mode « cover »). `focus` (0 = bord gauche, 1 = bord droit) choisit la partie gardée
+ * quand l'image est plus large que le cadre ; par défaut, centrée.
+ */
+export function Photo({ photo, label, focus }: { photo: PhotoKey; label?: string; focus?: number }) {
   const a = useRef(new Animated.Value(0)).current;
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
     Animated.timing(a, { toValue: 1, duration: duration.slow, useNativeDriver: nativeDriver }).start();
   }, [a, photo]);
+  let imgStyle: ImageStyle = { width: '100%', height: '100%' };
+  if (focus !== undefined && box) {
+    const r = PHOTO_RATIO[photo] ?? 1.5;
+    const w = Math.max(box.w, box.h * r);
+    const h = w / r;
+    imgStyle = { position: 'absolute', width: w, height: h, left: -(w - box.w) * focus, top: -(h - box.h) / 2 };
+  }
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, { opacity: a }]}>
+    <Animated.View style={[StyleSheet.absoluteFill, { opacity: a, overflow: 'hidden' }]} onLayout={focus !== undefined ? (e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height }) : undefined}>
       <Image
         source={PHOTOS[photo]}
         resizeMode="cover"
-        style={{ width: '100%', height: '100%' }}
+        style={imgStyle}
         accessible={!!label}
         accessibilityRole={label ? 'image' : undefined}
         accessibilityLabel={label}
@@ -180,9 +194,9 @@ export function Photo({ photo, label }: { photo: PhotoKey; label?: string }) {
  * coins inférieurs arrondis. Le contenu est posé en bas.
  */
 export function Hero({
-  photo, height = 300, children, top, testID, label, overlay = 'bottom', rounded = true, overlap = 0,
+  photo, height = 300, children, top, testID, label, overlay = 'bottom', rounded = true, overlap = 0, focus,
 }: {
-  photo: PhotoKey; height?: number; children?: React.ReactNode; top?: React.ReactNode; testID?: string; label?: string; overlay?: 'bottom' | 'full'; rounded?: boolean;
+  photo: PhotoKey; focus?: number; height?: number; children?: React.ReactNode; top?: React.ReactNode; testID?: string; label?: string; overlay?: 'bottom' | 'full'; rounded?: boolean;
   /** Hauteur recouverte par une carte flottante sous le héros : le texte remonte d'autant. */
   overlap?: number;
 }) {
@@ -191,7 +205,7 @@ export function Hero({
   const h = height + overlap + insets.top + (width > 700 ? 40 : 0);
   return (
     <View testID={testID} style={{ height: h, borderBottomLeftRadius: rounded ? radius.xl : 0, borderBottomRightRadius: rounded ? radius.xl : 0, overflow: 'hidden', backgroundColor: '#16362A' }}>
-      <Photo photo={photo} label={label} />
+      <Photo photo={photo} label={label} focus={focus} />
       <LinearGradient
         colors={overlay === 'full' ? ['rgba(8,20,15,0.55)', 'rgba(8,20,15,0.45)', 'rgba(8,20,15,0.85)'] : ['rgba(8,20,15,0.45)', 'rgba(8,20,15,0.05)', 'rgba(8,20,15,0.88)']}
         locations={[0, 0.38, 1]}
@@ -502,7 +516,7 @@ export function Ring({ value, size = 76, stroke = 9, color, track, children, tes
 export function Tile({ tone, icon, value, label, progress, onPress, testID, a11y }: { tone: 'prayer' | 'dhikr' | 'quran' | 'goal'; icon: IconName; value: string; label: string; progress: number; onPress?: () => void; testID?: string; a11y?: string }) {
   const th = useTheme();
   const bg = { prayer: th.c.tintPrayer, dhikr: th.c.tintDhikr, quran: th.c.tintQuran, goal: th.c.tintGoal }[tone];
-  const ink = th.dark ? { prayer: '#6FE3AE', dhikr: '#B9A8FF', quran: '#F2C66B', goal: '#FF9F7A' }[tone] : { prayer: '#0E6E4E', dhikr: '#5B45C2', quran: '#8A5A00', goal: '#B4471C' }[tone];
+  const ink = th.dark ? { prayer: '#4CF0A8', dhikr: '#B9A8FF', quran: '#FFCB5C', goal: '#FF9F7A' }[tone] : { prayer: '#0A7350', dhikr: '#5B45C2', quran: '#8A5300', goal: '#9E3A12' }[tone];
   const body = (
     <View style={{ backgroundColor: bg, borderRadius: radius.l, padding: space.l, gap: space.s, minHeight: 128 }}>
       <Row style={{ justifyContent: 'space-between' }}>

@@ -10,7 +10,7 @@
     "no": "Non",
     "preferNotToSay": "Je préfère ne pas répondre",
     "loading": "Chargement…",
-    "comingSoon": "Cet espace arrive bientôt, in shā' Allāh.",
+    "comingSoon": "Ça arrive bientôt, in shā’ Allāh ✨",
     "toValidate": "Contenu provisoire, en cours de relecture.",
     "today": "Aujourd'hui",
     "edit": "Modifier",
@@ -37,8 +37,8 @@
   "onboarding": {
     "progress": "Étape {{current}} sur {{total}}",
     "step1": {
-      "title": "Bienvenue 👋",
-      "subtitle": "Ton coach pour la prière et tes défis. Zéro jugement, à ton rythme.",
+      "title": "Bienvenue sur Irtiqa 🚀",
+      "subtitle": "On avance ensemble, à ton rythme. Pas de pression.",
       "language": "Ta langue",
       "birthYear": "Ton année de naissance",
       "birthYearPlaceholder": "Ex. 2008",
@@ -53,8 +53,8 @@
       "countryPlaceholder": "Code pays (ex. FR)"
     },
     "step2": {
-      "title": "On fait le point",
-      "subtitle": "Réponds cash : personne d’autre ne voit tes réponses.",
+      "title": "C’est quoi ton niveau ?",
+      "subtitle": "Réponds cash : y a pas de mauvaise réponse, et personne d’autre ne voit tes réponses.",
       "q1": "Tu pries combien de fois par jour, là, en vrai ?",
       "q1_0": "0",
       "q1_1-2": "1–2",
@@ -108,15 +108,15 @@
   },
   "profileCard": {
     "title": "Ton profil : {{level}}",
-    "objectivesTitle": "Tes objectifs pour commencer",
+    "objectivesTitle": "Tes premières missions",
     "prayer_in_time": "Les 5 prières dans leur temps",
     "prayer_start_of_time": "Les 5 prières au début du temps",
     "noTwoMissed": "Pas deux prières manquées d'affilée",
     "shafWitr": "Shaf' et Witr après Isha",
     "istighfar": "{{count}} istighfar par jour",
-    "notMe": "Ce n'est pas moi",
+    "notMe": "C’est pas moi",
     "chooseLevel": "Choisis ton niveau",
-    "accept": "C'est parti"
+    "accept": "On y va 🚀"
   },
   "home": {
     "title": "Accueil",
@@ -129,9 +129,9 @@
     "todayPrayers": "Prières du jour : {{done}} / {{total}}",
     "tasbihShortcut": "Tasbih : {{count}} / {{target}}",
     "quranShortcut": "Coran : {{n}} / {{target}} page(s)",
-    "assistant": "Poser une question (assistant)",
-    "proposalTitle": "Une proposition pour toi",
-    "offline": "Hors ligne : tout continue de fonctionner."
+    "assistant": "Pose ta question",
+    "proposalTitle": "Une idée pour toi",
+    "offline": "Hors ligne : tout continue de marcher, t’inquiète."
   },
   "prayers": {
     "title": "Prières",
@@ -143,14 +143,14 @@
     "clear": "Effacer",
     "endSoft": "Fin conseillée : {{time}}",
     "ends": "Fin du créneau : {{time}}",
-    "noCity": "Choisis ta ville pour afficher les horaires.",
+    "noCity": "Choisis ta ville pour voir les horaires.",
     "polar": "Horaires approchés (latitude {{lat}}°) : le soleil ne se couche ou ne se lève pas ici.",
     "shafWitr": "Shaf' et Witr",
     "qibla": "Qibla",
     "calendar": "Calendrier",
     "mode": "Mode : {{mode}}",
     "combine": "Regrouper (voyage)",
-    "noReproach": "On continue avec la prière suivante, sans pression.",
+    "noReproach": "On enchaîne avec la prochaine, zéro pression.",
     "checkA11y": "J’ai prié {{name}}",
     "notYet": "Pas encore l’heure"
   },
@@ -162,7 +162,7 @@
     "todayTarget": "Objectif du jour : {{done}} / {{target}} page(s)",
     "resume": "Reprendre page {{n}}",
     "translation": "Traduction",
-    "translationUnavailable": "Traduction indisponible pour le moment : le texte arabe reste disponible hors ligne.",
+    "translationUnavailable": "Pas de traduction pour l’instant : le texte arabe reste dispo hors ligne.",
     "audio": "Écouter",
     "verses": "{{n}} versets",
     "prev": "Page précédente",
@@ -171,7 +171,7 @@
   },
   "goals": {
     "title": "Objectifs",
-    "hierarchy": "Prière → Dhikr → Coran → Sunna : l'étape suivante s'ouvre quand la précédente est stable (12 jours réussis sur 14).",
+    "hierarchy": "Prière → Dhikr → Coran → Sunna. Tu débloques l’étape suivante quand la précédente est stable (12 jours sur 14). Mieux vaut peu mais régulier.",
     "type": {
       "prayer": "Prière",
       "dhikr": "Dhikr",
@@ -284,16 +284,16 @@
     "FORBIDDEN": "Cette action n'est pas autorisée.",
     "NOT_FOUND": "Élément introuvable.",
     "VALIDATION_FAILED": "Certaines informations ne sont pas valides.",
-    "RATE_LIMITED": "Trop de tentatives. Réessaie dans un instant.",
-    "INTERNAL": "Un souci technique est survenu. Réessaie plus tard.",
+    "RATE_LIMITED": "Trop d’essais d’un coup. Attends un instant.",
+    "INTERNAL": "Petit souci technique de notre côté. Réessaie un peu plus tard.",
     "OTP_INVALID": "Ce code n'est pas valide ou a expiré. Vérifie-le ou demande un nouveau code.",
     "EMAIL_INVALID": "Cette adresse email n'est pas valide.",
-    "NETWORK": "Pas de connexion. Tes données sont bien gardées sur ton téléphone ; réessaie quand tu seras en ligne.",
-    "UNKNOWN": "Un souci est survenu. Réessaie.",
+    "NETWORK": "Pas de connexion. Tes données sont safe sur ton téléphone : réessaie quand t’es en ligne.",
+    "UNKNOWN": "Oups, un souci. Réessaie.",
     "QURAN_UPSTREAM_UNAVAILABLE": "Le service du Coran est indisponible : le texte arabe reste disponible.",
-    "AI_QUOTA_EXCEEDED": "Tu as atteint ta limite de questions pour le moment.",
+    "AI_QUOTA_EXCEEDED": "T’as utilisé toutes tes questions pour le moment.",
     "AI_AGE_RESTRICTED": "L'assistant n'est pas disponible pour ton âge dans ton pays.",
-    "AI_DISABLED": "L'assistant est momentanément indisponible. Réessaie plus tard.",
+    "AI_DISABLED": "L’assistant fait une pause. Réessaie plus tard.",
     "PREMIUM_REQUIRED": "Ce contenu fait partie de Premium."
   },
   "prayer": {
@@ -370,7 +370,7 @@
     "undo": "Annuler le dernier",
     "target": "Objectif",
     "targetInvalid": "L'objectif doit être entre 1 et 1 000.",
-    "goalReached": "Objectif atteint, qu'Allah l'accepte.",
+    "goalReached": "Objectif atteint, qu’Allah l’accepte 🤲",
     "week": "7 derniers jours",
     "formula": "Formule"
   },
@@ -378,8 +378,8 @@
     "yes": "Oui",
     "no": "Non merci",
     "later": "Plus tard",
-    "accepted": "C'est noté. Rien d'autre ne change.",
-    "refused": "Pas de souci, on garde ton rythme."
+    "accepted": "C’est noté ✨ Rien d’autre ne bouge.",
+    "refused": "Aucun souci, on garde ton rythme."
   },
   "stats": {
     "title": "Statistiques",
@@ -387,18 +387,18 @@
     "dhikrWeek": "Dhikr des 7 derniers jours",
     "quranWeek": "Pages lues cette semaine : {{n}}",
     "free30": "Historique des 30 derniers jours (gratuit).",
-    "noData": "Pas encore de données : reviens dans quelques jours."
+    "noData": "Pas encore assez de données : reviens dans quelques jours."
   },
   "struggles": {
     "title": "Mes défis",
-    "private": "Privé : ces données restent uniquement sur ce téléphone, jamais envoyées.",
+    "private": "Privé : tout reste sur ton téléphone. Rien n’est envoyé, jamais.",
     "locked": "Mes défis est verrouillé",
     "unlock": "Déverrouiller",
     "pin": "Code PIN (4 à 6 chiffres)",
     "pinWrong": "Code incorrect.",
     "pinLocked": "Trop d'essais : réessaie dans {{s}} s.",
-    "setPin": "Protéger par un code (recommandé)",
-    "add": "Ajouter un défi",
+    "setPin": "Protège avec un code (conseillé)",
+    "add": "Nouveau défi",
     "defaultLabel": "Mon défi",
     "label": "Nom affiché",
     "startDate": "Date de départ (jusqu'à 90 jours en arrière)",
@@ -415,11 +415,16 @@
     "wipeData": "Tout effacer",
     "calendar": "Mon calendrier (visible par moi seul)",
     "checkin": "Check-in du soir",
-    "limitRespected": "As-tu respecté ta limite aujourd'hui ?",
-    "mood": "Comment te sens-tu ce soir ?",
-    "prayedDespite": "J'ai prié malgré le regard des autres",
+    "limitRespected": "T’as tenu ta limite aujourd’hui ?",
+    "mood": "Ça va comment ce soir ?",
+    "prayedDespite": "J’ai prié même avec le regard des autres 💪",
     "cumulative": "{{n}} fois",
-    "rule": "Ta règle (ex. moins de 2 h de réseaux)"
+    "rule": "Ta règle (ex. moins de 2 h de réseaux)",
+    "question": {
+      "screen_time": "T’as respecté ta limite d’écran aujourd’hui ?",
+      "procrastination": "T’as avancé sur ton objectif aujourd’hui ?",
+      "sleep_fajr": "Tu t’es couché avant minuit ?"
+    }
   },
   "mood": {
     "very_bad": "Très mal",
@@ -436,29 +441,35 @@
     "bad_company": "Mauvaises fréquentations",
     "anger": "Colère",
     "anxiety": "Anxiété / déprime",
-    "free": "Défi libre"
+    "free": "Défi libre",
+    "screen_time": "Temps d’écran / scroll",
+    "procrastination": "Procrastination",
+    "self_esteem": "Confiance en soi",
+    "gossip": "Médisance (ghiba)",
+    "music": "Musique",
+    "sleep_fajr": "Sommeil & Fajr"
   },
   "yesno": {
     "yes": "Oui",
     "no": "Non"
   },
   "help": {
-    "title": "Tu n'es pas seul·e",
-    "body": "Ce que tu ressens compte. L'app ne remplace pas un professionnel : parle à quelqu'un maintenant, c'est gratuit et confidentiel.",
+    "title": "T’es pas seul·e",
+    "body": "Ce que tu ressens compte. L’app ne remplace pas un pro : parle à quelqu’un maintenant, c’est gratuit et confidentiel.",
     "call": "Appeler le {{number}}",
     "emergency": "Urgence : {{number}}",
     "directory": "Trouver une ligne d'écoute dans ton pays"
   },
   "assistant": {
     "title": "Assistant (questions de pratique)",
-    "intro": "Réponses sourcées à partir de textes validés. Jamais de fatwa. Tes échanges restent sur ce téléphone.",
-    "placeholder": "Ta question…",
+    "intro": "Des réponses sourcées, expliquées simplement. Jamais de fatwa. Tes échanges restent sur ce téléphone.",
+    "placeholder": "Vas-y, pose ta question…",
     "send": "Envoyer",
     "sources": "Sources : {{list}}",
     "needsInternet": "L'assistant a besoin d'internet.",
     "needsAccount": "Crée un compte (facultatif) pour utiliser l'assistant.",
     "trialLeft": "Questions d'essai restantes : {{n}}",
-    "thinking": "Recherche dans les sources…"
+    "thinking": "Je cherche dans les sources…"
   },
   "settings": {
     "prayer": "Paramètres prière",
@@ -485,23 +496,23 @@
   "notif": {
     "prayerTitle": "{{name}} dans {{n}} min",
     "jumuahTitle": "Jumu'ah dans {{n}} min",
-    "goalTitle": "Ton objectif du jour",
+    "goalTitle": "Ta mission du jour",
     "shafWitrTitle": "Shaf' et Witr ce soir ?",
-    "dhikrTitle": "Un petit moment de dhikr ?",
+    "dhikrTitle": "2 minutes de dhikr ?",
     "struggleTitle": "Ton défi du jour 💪",
-    "contentTitle": "Le mot du jour",
+    "contentTitle": "Ton boost du jour",
     "fastingTitle": "Demain, jeûne recommandé",
     "prayed": "J'ai prié ✔",
     "snooze": "Rappelle-moi dans 15 min",
-    "gentleTitle": "On t'attend, sans pression",
+    "gentleTitle": "Tu nous manques 💚",
     "prayerBody": "Prends un moment pour toi.",
-    "goalBody": "Un petit pas suffit aujourd'hui.",
+    "goalBody": "Un petit pas, c’est déjà une victoire.",
     "shafWitrBody": "Deux minutes avant de dormir.",
     "dhikrBody": "Quelques istighfar, où que tu sois.",
-    "struggleBody": "Un jour de plus, à ton rythme.",
-    "contentBody": "Ton message du jour t'attend.",
+    "struggleBody": "Un jour de plus. On est ensemble.",
+    "contentBody": "Ton boost du jour t’attend ✨",
     "fastingBody": "Si tu le souhaites, demain est un jour de jeûne recommandé.",
-    "gentleBody": "Content de te revoir. Reviens quand tu veux."
+    "gentleBody": "Reviens quand tu veux, on est là."
   },
   "ui": {
     "greeting": "Salam 👋",
@@ -532,7 +543,7 @@
       "exams": "Période d’examens : garde l’essentiel, tes prières. Le reste attendra."
     },
     "priorityCta": "Voir mes objectifs",
-    "inspiration": "Pour toi aujourd’hui",
+    "inspiration": "Ton boost du jour",
     "verseOfDay": "Verset du jour",
     "verseRef": "Sourate {{sura}} · verset {{aya}}",
     "readIt": "Lire dans le Coran",
@@ -557,7 +568,7 @@
     "streakLabel": "jours de régularité",
     "pagesWeek": "pages cette semaine",
     "emptyAssistantTitle": "Pose ta première question",
-    "emptyAssistantBody": "Réponses sourcées, avec les avis des écoles. Pour une décision personnelle, un savant reste la référence.",
+    "emptyAssistantBody": "Des réponses sourcées, avec les avis des écoles. Pour une décision perso, un savant reste la référence.",
     "emptyStrugglesTitle": "Un espace rien qu’à toi",
     "emptyStrugglesBody": "Porno, téléphone, colère, mauvaises fréquentations… Choisis ton défi : on t’aide avec un plan concret. Rien ne quitte ce téléphone.",
     "photoCredit": "Photographies : Unsplash (licence Unsplash)",
@@ -585,14 +596,14 @@
     "basics": "C’est le minimum obligatoire. Au début, force-toi un peu… après quelques jours, tu vas le sentir. Le but : en faire une habitude.",
     "startOneTitle": "Celle-ci, maintenant.",
     "startOne": "La prière en cours est ouverte : vas-y maintenant, puis enchaîne la suivante. Objectif du jour : les 5.",
-    "restartTitle": "Nouvelle journée, nouveau départ.",
-    "restart": "Hier c’était compliqué ? Pas grave. Aujourd’hui, on recommence avec la prochaine prière.",
-    "firstTodayTitle": "C’est parti !",
-    "firstToday": "Première prière du jour faite. Garde le rythme jusqu’à la 5e.",
-    "habitTitle": "{{n}} jours d’affilée !",
-    "habit": "L’habitude est en train de se construire. Continue comme ça.",
-    "allDoneTitle": "Les 5, c’est fait !",
-    "allDone": "Bien joué. Qu’Allah accepte."
+    "restartTitle": "Nouveau jour, on repart 🌅",
+    "restart": "Hier c’était compliqué ? T’inquiète. Aujourd’hui on repart avec la prochaine prière.",
+    "firstTodayTitle": "On y va 🚀",
+    "firstToday": "Première prière du jour, check. Garde le rythme jusqu’à la 5e.",
+    "habitTitle": "{{n}} jours d’affilée 🔥",
+    "habit": "L’habitude se construit. Lâche rien.",
+    "allDoneTitle": "Les 5 prières, check ✨",
+    "allDone": "Tu gères. Qu’Allah accepte 🤲"
   },
   "methods": {
     "MuslimWorldLeague": "Ligue islamique mondiale",
@@ -747,5 +758,126 @@
     "social3": "Google : active SafeSearch sur google.com/safesearch → « Filtrer ».",
     "honest": "Les menus changent selon les versions. Si un nom ne correspond pas, tape le mot-clé dans la recherche des Paramètres.",
     "done": "C’est fait"
+  },
+  "badges": {
+    "title": "Mes badges",
+    "subtitle": "{{n}} / {{total}} débloqués",
+    "locked": "À débloquer",
+    "unlockedOn": "Débloqué le {{date}}",
+    "share": "Partager",
+    "unlockedTitle": "Badge débloqué !",
+    "close": "Trop bien",
+    "private": "Tes badges restent sur ton téléphone. Une image partagée ne dit jamais quel est ton défi.",
+    "tier": {
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or"
+    }
+  },
+  "share": {
+    "record": "Nouveau record : {{n}} jours 💪 #Irtiqa",
+    "recordButton": "Partager mon record",
+    "badgeLine": "Badge débloqué : {{name}}",
+    "unavailable": "Partage indisponible ici : le texte a été copié."
+  },
+  "gratitude": {
+    "title": "Journal de shukr",
+    "subtitle": "3 choses pour lesquelles tu es reconnaissant aujourd’hui",
+    "placeholder1": "Un truc qui t’a fait sourire",
+    "placeholder2": "Quelqu’un qui compte pour toi",
+    "placeholder3": "Une chose simple de ta journée",
+    "save": "Alhamdulillah ✨",
+    "saved": "C’est noté. Alhamdulillah ✨",
+    "incomplete": "Remplis les 3 lignes.",
+    "streak": "{{n}} jour(s) de gratitude d’affilée",
+    "history": "Tes derniers jours",
+    "empty": "Ton premier shukr t’attend.",
+    "private": "Privé : ton journal reste uniquement sur ce téléphone.",
+    "item": "Chose {{n}}"
+  },
+  "faq": {
+    "title": "Questions qu’on ose pas poser",
+    "subtitle": "Sans jugement. Des réponses claires et des conseils concrets.",
+    "sources": "Références : {{list}}",
+    "ask": "Une autre question ? Demande à l’assistant",
+    "open": "Voir la réponse",
+    "closeAnswer": "Masquer la réponse"
+  },
+  "space": {
+    "title": "Ton espace",
+    "badges": "Badges",
+    "badgesSub": "{{n}} / {{total}}",
+    "gratitude": "Shukr",
+    "gratitudeDone": "Fait aujourd’hui ✨",
+    "gratitudeTodo": "3 choses du jour",
+    "faq": "Questions",
+    "faqSub": "Sans jugement"
+  },
+  "badge": {
+    "fajr_bronze": {
+      "name": "Fajr Warrior",
+      "desc": "7 jours de Fajr d’affilée",
+      "share": "J’ai prié Fajr 7 jours d’affilée 🌅 #Irtiqa"
+    },
+    "fajr_gold": {
+      "name": "Fajr Warrior · Or",
+      "desc": "30 jours de Fajr d’affilée",
+      "share": "J’ai prié Fajr 30 jours d’affilée 🌅 #Irtiqa"
+    },
+    "full_stack": {
+      "name": "Full Stack",
+      "desc": "Les 5 prières pendant 7 jours",
+      "share": "J’ai prié mes 5 prières pendant 7 jours 🤲 #Irtiqa"
+    },
+    "pillar": {
+      "name": "Pilier",
+      "desc": "Les 5 prières pendant 90 jours",
+      "share": "J’ai prié mes 5 prières pendant 90 jours 🤲 #Irtiqa"
+    },
+    "first_page": {
+      "name": "Première page",
+      "desc": "Ta première page de Coran lue",
+      "share": "J’ai lu ma première page de Coran 📖 #Irtiqa"
+    },
+    "khatm": {
+      "name": "Khatm",
+      "desc": "Le Coran lu en entier",
+      "share": "J’ai terminé la lecture du Coran 📖 #Irtiqa"
+    },
+    "dhikr_master": {
+      "name": "Dhikr Master",
+      "desc": "1 000 istighfar au total",
+      "share": "1 000 istighfar au compteur 📿 #Irtiqa"
+    },
+    "clean30": {
+      "name": "30 jours clean",
+      "desc": "30 jours de streak sur un défi",
+      "share": "30 jours de streak 💪 #Irtiqa"
+    },
+    "warrior90": {
+      "name": "Warrior",
+      "desc": "90 jours de streak sur un défi",
+      "share": "90 jours de streak 💪 #Irtiqa"
+    },
+    "comeback": {
+      "name": "Le retour du roi",
+      "desc": "Revenu après une rechute et passé les 7 jours",
+      "share": "Je suis revenu plus fort 🦁 #Irtiqa"
+    },
+    "early_bird": {
+      "name": "Lève-tôt",
+      "desc": "App ouverte avant Fajr",
+      "share": "Debout avant Fajr 🐦 #Irtiqa"
+    },
+    "on_fire": {
+      "name": "En feu",
+      "desc": "7 jours d’utilisation d’affilée",
+      "share": "7 jours d’affilée sur Irtiqa 🔥 #Irtiqa"
+    },
+    "gratitude": {
+      "name": "Gratitude",
+      "desc": "7 jours de journal de shukr",
+      "share": "7 jours de gratitude d’affilée 🤲 #Irtiqa"
+    }
   }
 }

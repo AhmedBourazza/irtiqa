@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Irtiqa",
+    "slug": "irtiqa",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.irtiqa",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Irtiqa utilise ta position approximative pour calculer les horaires de prière et la Qibla."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.irtiqa",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "VIBRATE",
+        "USE_BIOMETRIC"
+      ],
+      "blockedPermissions": [
+        "ACCESS_FINE_LOCATION",
+        "READ_CONTACTS",
+        "RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "prayers"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Irtiqa utilise ta position approximative pour calculer les horaires de prière et la Qibla."
+        }
+      ],
+      "expo-local-authentication"
+    ],
+    "scheme": "irtiqa",
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": null
+    }
+  }
+}

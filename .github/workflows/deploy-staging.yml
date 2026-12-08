@@ -1,0 +1,37 @@
+# Déploiement STAGING (Cloud Run europe-west9) — manuel ou sur main. Requiert les prérequis PR-1 à PR-5
+# (projet GCP, Workload Identity Federation, Supabase staging, secrets dans Secret Manager). Aucun secret dans le dépôt.
+name: deploy-staging
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/api/**', 'packages/**', 'supabase/**']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Migrations Supabase (staging)
+        run: npx supabase db push --db-url "${{ secrets.SUPABASE_STAGING_DB_URL }}"
+      - name: Build & push image
+        run: |
+          IMAGE=europe-west9-docker.pkg.dev/${{ vars.GCP_PROJECT }}/irtiqa/api:${{ github.sha }}
+          gcloud builds submit --tag "$IMAGE" --project ${{ vars.GCP_PROJECT }} -f apps/api/Dockerfile .
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy Cloud Run
+        run: |
+          gcloud run deploy irtiqa-api --image "$IMAGE" --region europe-west9 --project ${{ vars.GCP_PROJECT }} \
+            --allow-unauthenticated --min-instances 0 --max-instances 3 \
+            --set-env-vars APP_ENV=staging,GIT_SHA=${{ github.sha }},M14_ENABLED=true,ASSISTANT_ENABLED=true \
+            --set-secrets DATABASE_URL=database-url:latest,SUPABASE_JWKS_URL=supabase-jwks-url:latest,DELETION_HASH_PEPPER=deletion-pepper:latest,GEMINI_API_KEY=gemini-api-key:latest,SUPABASE_SERVICE_ROLE_KEY=supabase-service-role:latest
+      - name: Smoke test
+        run: curl -fsS "$(gcloud run services describe irtiqa-api --region europe-west9 --format 'value(status.url)')/health"

@@ -1,0 +1,63 @@
+# CI (plan §6) : lint, typecheck, tests unitaires, pgTAP, API, frontières MOD-07, secrets, licences, e2e web.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm lint:editorial
+      - run: pnpm lint:boundaries
+      - run: pnpm secrets:scan
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: pnpm licenses
+      - run: pnpm --filter "./packages/*" test
+  database-and-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm db:start   # image Postgres 18 + pgTAP + pgvector + shim Supabase, migrations appliquées
+      - run: pnpm db:test    # pgTAP
+      - run: node tools/rag/ingest.mjs   # corpus de démo (sans clé : pas d'embeddings, FTS seule)
+      - run: pnpm --filter @irtiqa/api test
+  e2e-web:
+    runs-on: ubuntu-latest
+    needs: database-and-api
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm db:start && node tools/rag/ingest.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: pnpm e2e:web
+        env: { PW_CHANNEL: chromium }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-traces, path: test-results }

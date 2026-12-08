@@ -1,0 +1,25 @@
+{
+  "name": "@irtiqa/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schémas Zod partagés app / API (Spec §4).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "react-native": "src/index.ts"
+}

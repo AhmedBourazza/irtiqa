@@ -1,0 +1,581 @@
+{
+ "source": "api.aladhan.com (référence indépendante), heures UTC, latitudeAdjustmentMethod = 2 (1/7 de nuit) au-delà de 48° sinon 1 (milieu de nuit), comme HighLatitudeRule.recommended",
+ "cases": [
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:35",
+    "sunrise": "07:31",
+    "dhuhr": "11:42",
+    "asr": "13:37",
+    "maghrib": "15:54",
+    "isha": "17:43"
+   }
+  },
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "04:12",
+    "sunrise": "05:54",
+    "dhuhr": "11:58",
+    "asr": "15:17",
+    "maghrib": "18:03",
+    "isha": "19:44"
+   }
+  },
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:32",
+    "sunrise": "07:31",
+    "dhuhr": "11:42",
+    "asr": "13:37",
+    "maghrib": "15:54",
+    "isha": "17:24"
+   }
+  },
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "04:12",
+    "sunrise": "05:54",
+    "dhuhr": "11:58",
+    "asr": "15:17",
+    "maghrib": "18:03",
+    "isha": "19:33"
+   }
+  },
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:26",
+    "sunrise": "07:31",
+    "dhuhr": "11:42",
+    "asr": "13:37",
+    "maghrib": "15:54",
+    "isha": "17:46"
+   }
+  },
+  {
+   "city": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": "Europe/Paris",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "04:12",
+    "sunrise": "05:54",
+    "dhuhr": "11:58",
+    "asr": "15:17",
+    "maghrib": "18:03",
+    "isha": "19:45"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:54",
+    "sunrise": "07:22",
+    "dhuhr": "12:22",
+    "asr": "15:04",
+    "maghrib": "17:22",
+    "isha": "18:46"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "05:11",
+    "sunrise": "06:34",
+    "dhuhr": "12:38",
+    "asr": "16:04",
+    "maghrib": "18:42",
+    "isha": "20:00"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:51",
+    "sunrise": "07:22",
+    "dhuhr": "12:22",
+    "asr": "15:04",
+    "maghrib": "17:22",
+    "isha": "18:52"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "05:09",
+    "sunrise": "06:34",
+    "dhuhr": "12:38",
+    "asr": "16:04",
+    "maghrib": "18:42",
+    "isha": "20:12"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "05:46",
+    "sunrise": "07:22",
+    "dhuhr": "12:22",
+    "asr": "15:04",
+    "maghrib": "17:22",
+    "isha": "18:48"
+   }
+  },
+  {
+   "city": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "tz": "Africa/Casablanca",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "05:04",
+    "sunrise": "06:34",
+    "dhuhr": "12:38",
+    "asr": "16:04",
+    "maghrib": "18:42",
+    "isha": "20:03"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "02:04",
+    "sunrise": "03:25",
+    "dhuhr": "08:45",
+    "asr": "11:45",
+    "maghrib": "14:05",
+    "isha": "15:21"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "01:42",
+    "sunrise": "02:58",
+    "dhuhr": "09:01",
+    "asr": "12:26",
+    "maghrib": "15:04",
+    "isha": "16:16"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "02:02",
+    "sunrise": "03:25",
+    "dhuhr": "08:45",
+    "asr": "11:45",
+    "maghrib": "14:05",
+    "isha": "15:35"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "01:40",
+    "sunrise": "02:58",
+    "dhuhr": "09:01",
+    "asr": "12:26",
+    "maghrib": "15:04",
+    "isha": "16:34"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "01:57",
+    "sunrise": "03:25",
+    "dhuhr": "08:45",
+    "asr": "11:45",
+    "maghrib": "14:05",
+    "isha": "15:23"
+   }
+  },
+  {
+   "city": "Riyadh",
+   "lat": 24.7136,
+   "lon": 46.6753,
+   "tz": "Asia/Riyadh",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "01:35",
+    "sunrise": "02:58",
+    "dhuhr": "09:01",
+    "asr": "12:26",
+    "maghrib": "15:04",
+    "isha": "16:18"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "03:13",
+    "sunrise": "04:39",
+    "dhuhr": "09:47",
+    "asr": "12:37",
+    "maghrib": "14:55",
+    "isha": "16:15"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "02:39",
+    "sunrise": "03:59",
+    "dhuhr": "10:03",
+    "asr": "13:29",
+    "maghrib": "16:06",
+    "isha": "17:21"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "03:11",
+    "sunrise": "04:39",
+    "dhuhr": "09:47",
+    "asr": "12:37",
+    "maghrib": "14:55",
+    "isha": "16:25"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "02:37",
+    "sunrise": "03:59",
+    "dhuhr": "10:03",
+    "asr": "13:29",
+    "maghrib": "16:06",
+    "isha": "17:36"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "03:06",
+    "sunrise": "04:39",
+    "dhuhr": "09:47",
+    "asr": "12:37",
+    "maghrib": "14:55",
+    "isha": "16:18"
+   }
+  },
+  {
+   "city": "Cairo",
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": "Africa/Cairo",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "02:32",
+    "sunrise": "03:59",
+    "dhuhr": "10:03",
+    "asr": "13:29",
+    "maghrib": "16:06",
+    "isha": "17:24"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "10:29",
+    "sunrise": "12:07",
+    "dhuhr": "16:48",
+    "asr": "19:11",
+    "maghrib": "21:28",
+    "isha": "23:01"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "09:28",
+    "sunrise": "10:59",
+    "dhuhr": "17:03",
+    "asr": "20:28",
+    "maghrib": "23:08",
+    "isha": "00:35"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "10:26",
+    "sunrise": "12:07",
+    "dhuhr": "16:48",
+    "asr": "19:11",
+    "maghrib": "21:28",
+    "isha": "22:58"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "09:25",
+    "sunrise": "10:59",
+    "dhuhr": "17:03",
+    "asr": "20:28",
+    "maghrib": "23:08",
+    "isha": "00:38"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "10:21",
+    "sunrise": "12:07",
+    "dhuhr": "16:48",
+    "asr": "19:11",
+    "maghrib": "21:28",
+    "isha": "23:04"
+   }
+  },
+  {
+   "city": "NewYork",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "09:19",
+    "sunrise": "10:59",
+    "dhuhr": "17:03",
+    "asr": "20:28",
+    "maghrib": "23:08",
+    "isha": "00:37"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "MuslimWorldLeague",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "21:14",
+    "sunrise": "22:30",
+    "dhuhr": "04:44",
+    "asr": "08:11",
+    "maghrib": "10:59",
+    "isha": "12:10"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "MuslimWorldLeague",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "21:48",
+    "sunrise": "22:57",
+    "dhuhr": "05:00",
+    "asr": "08:12",
+    "maghrib": "11:03",
+    "isha": "12:09"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "UmmAlQura",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "21:12",
+    "sunrise": "22:30",
+    "dhuhr": "04:44",
+    "asr": "08:11",
+    "maghrib": "10:59",
+    "isha": "12:29"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "UmmAlQura",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "21:46",
+    "sunrise": "22:57",
+    "dhuhr": "05:00",
+    "asr": "08:12",
+    "maghrib": "11:03",
+    "isha": "12:33"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "Egyptian",
+   "day": "2026-12-08",
+   "times": {
+    "fajr": "21:08",
+    "sunrise": "22:30",
+    "dhuhr": "04:44",
+    "asr": "08:11",
+    "maghrib": "10:59",
+    "isha": "12:12"
+   }
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "tz": "Asia/Jakarta",
+   "method": "Egyptian",
+   "day": "2026-03-20",
+   "times": {
+    "fajr": "21:42",
+    "sunrise": "22:57",
+    "dhuhr": "05:00",
+    "asr": "08:12",
+    "maghrib": "11:03",
+    "isha": "12:11"
+   }
+  }
+ ]
+}

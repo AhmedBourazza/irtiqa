@@ -1,0 +1,27 @@
+{
+  "name": "@irtiqa/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Domaine pur Irtiqa : règles métier déterministes, sans dépendance à React Native, SQLite ou au réseau (Architecture P4).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "@types/node": "^22.20.7"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6"
+  },
+  "react-native": "src/index.ts"
+}

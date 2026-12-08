@@ -1,0 +1,36 @@
+{
+  "name": "@irtiqa/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API NestJS (Fastify) — Cloud Run europe-west9. E30-E34, E36-E38, E42, E44.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "tsc -p tsconfig.build.json && node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^10.3.0",
+    "@irtiqa/contracts": "workspace:*",
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-fastify": "^12.0.0",
+    "fastify": "^5.6.0",
+    "jose": "^6.1.0",
+    "postgres": "^3.4.7",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "@irtiqa/ai": "workspace:*",
+    "@irtiqa/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.4",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

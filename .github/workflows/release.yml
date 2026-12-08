@@ -1,0 +1,23 @@
+# Release : build production + soumission aux stores (PR-6 / PR-7 : comptes Apple / Google, EXPO_TOKEN). Sur tag.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile && pnpm build && pnpm test
+      - uses: expo/expo-github-action@v8
+        with: { eas-version: latest, token: '${{ secrets.EXPO_TOKEN }}' }
+      - working-directory: apps/mobile
+        run: eas build --profile production --platform all --non-interactive --auto-submit --no-wait
+      - uses: softprops/action-gh-release@v2
+        with: { generate_release_notes: true }

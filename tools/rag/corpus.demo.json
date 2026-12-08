@@ -1,0 +1,17 @@
+{
+  "notice": "Corpus de DÉMONSTRATION (plan §10.2) — textes résumés, références à vérifier 🔍 par le référent religieux avant toute production (plan §11 lot 9.3).",
+  "documents": [
+    { "source": "fiqh", "ref": "wudu/chameau", "grade": null, "lang": "fr",
+      "text": "Viande de chameau et ablutions : pour l'école hanbalite, manger de la viande de chameau annule les ablutions ; pour les écoles hanafite, malikite et chafiite, elle ne les annule pas." },
+    { "source": "muslim", "ref": "360", "grade": "sahih", "lang": "fr",
+      "text": "Hadith rapporté par Muslim (360) : un homme demanda s'il devait refaire ses ablutions après avoir mangé de la viande de chameau ; il lui fut répondu oui." },
+    { "source": "fiqh", "ref": "wudu/camel", "grade": null, "lang": "en",
+      "text": "Camel meat and ablution: in the Hanbali school, eating camel meat nullifies ablution; in the Hanafi, Maliki and Shafi'i schools it does not." },
+    { "source": "muslim", "ref": "360", "grade": "sahih", "lang": "en",
+      "text": "Hadith reported by Muslim (360): a man asked whether he should renew his ablution after eating camel meat; he was told yes." },
+    { "source": "fiqh", "ref": "salat/voyage", "grade": null, "lang": "fr",
+      "text": "Prière du voyageur : le raccourcissement des prières de quatre unités à deux est admis par les quatre écoles ; elles divergent sur la distance et la durée du séjour." },
+    { "source": "fiqh", "ref": "wudu/chameau", "grade": null, "lang": "ar",
+      "text": "لحم الإبل والوضوء: عند الحنابلة ينقض أكل لحم الإبل الوضوء، وعند الحنفية والمالكية والشافعية لا ينقضه." }
+  ]
+}

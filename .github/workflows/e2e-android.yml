@@ -1,0 +1,21 @@
+# Parcours Maestro sur émulateur Android (APK « preview » produit par build-native). Manuel.
+name: e2e-android
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url: { description: "URL de l'APK preview (artefact EAS)", required: true }
+permissions:
+  contents: read
+jobs:
+  maestro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL "${{ inputs.apk_url }}" -o app.apk
+      - run: curl -fsSL https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: adb install app.apk && maestro test apps/mobile/.maestro

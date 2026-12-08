@@ -1,0 +1,28 @@
+{
+  "name": "@irtiqa/ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prompts versionnés, filtres, classification et pipelines IA (M14, M8). Utilisé UNIQUEMENT par l'API (jamais par l'app).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "prompts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@irtiqa/content": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}

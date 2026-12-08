@@ -1,0 +1,32 @@
+{
+  "name": "irtiqa",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint && pnpm run lint:editorial && pnpm run lint:boundaries",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint:editorial": "node tools/editorial-lint/index.mjs",
+    "lint:boundaries": "cd apps/mobile && depcruise src --config ../../.dependency-cruiser.cjs",
+    "licenses": "node tools/licenses/check.mjs",
+    "db:start": "node tools/db/local-db.mjs start",
+    "db:reset": "node tools/db/local-db.mjs reset",
+    "db:test": "node tools/db/local-db.mjs test",
+    "db:stop": "node tools/db/local-db.mjs stop",
+    "secrets:scan": "node tools/gitleaks/scan.mjs",
+    "e2e:web": "playwright test -c e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "dependency-cruiser": "^17.0.0",
+    "turbo": "^2.11.14",
+    "typescript": "~6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": []
+  }
+}

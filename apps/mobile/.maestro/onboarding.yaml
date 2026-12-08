@@ -1,0 +1,18 @@
+# Parcours natif minimal (à exécuter sur APK preview — 🟠 bloqué externe : EAS / EXPO_TOKEN)
+appId: app.irtiqa
+---
+- launchApp: { clearState: true }
+- tapOn: { id: "lang-fr" }
+- tapOn: { id: "birth-year" }
+- inputText: "2000"
+- tapOn: { id: "s01-continue" }
+- tapOn: { id: "q1-5" }
+- tapOn: { id: "q2-almost_always" }
+- tapOn: { id: "q3-often" }
+- tapOn: { id: "q4-often" }
+- tapOn: { id: "q5-often" }
+- tapOn: { id: "s02-continue" }
+- tapOn: { id: "s03-finish" }
+- assertVisible: { id: "profile-level" }
+- tapOn: { id: "s06-accept" }
+- assertVisible: { id: "screen-s07" }

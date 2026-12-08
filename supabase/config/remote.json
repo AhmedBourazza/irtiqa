@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "min_app_version": "0.1.0",
+  "features": {
+    "m14_enabled": false,
+    "m8_enabled": false
+  },
+  "control_group_rate": 0.1,
+  "religious": {
+    "status": "provisional",
+    "start_of_time_minutes": 30,
+    "method_by_country": {},
+    "consent_age_by_country": {}
+  }
+}

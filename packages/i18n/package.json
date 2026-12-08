@@ -1,0 +1,22 @@
+{
+  "name": "@irtiqa/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Textes ar / fr / en (T-04). Aucun texte en dur dans l'app (DoD-6).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "react-native": "src/index.ts"
+}
